@@ -11,48 +11,38 @@
 @media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0e1630;--card:#172244;--ink:#eef4ff;--mute:#a7b4cc;--teal:#2bb5b7;--line:#2b3960;--soft:#131c3a;--gold:#f2b134;--red:#e06b7a;--green:#3ecf8e}}
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
-body{font-family:Vazirmatn,Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.8;-webkit-font-smoothing:antialiased}
+body{font-family:Vazirmatn,Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.8}
 button,input,select,textarea{font:inherit;color:inherit}
-button{cursor:pointer;background:var(--teal);color:#fff;border:0;border-radius:10px;padding:8px 14px;transition:.15s}
+button{cursor:pointer;background:var(--teal);color:#fff;border:0;border-radius:10px;padding:8px 14px}
 button:hover{filter:brightness(1.08)}
-button:active{transform:translateY(1px)}
 button.alt{background:var(--gold);color:#14213d}
 button.del{background:var(--red)}
 button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
-button:disabled{opacity:.5;cursor:not-allowed}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 input,select,textarea{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;max-width:100%}
-input:focus,select:focus,textarea:focus{border-color:var(--teal);outline:none}
-header{background:linear-gradient(135deg,var(--lapis),#2a4aa8);color:#fff;padding:22px 16px 0;text-align:center;position:relative;overflow:hidden}
-header::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 20%,rgba(242,177,52,.18),transparent 40%),radial-gradient(circle at 80% 0%,rgba(255,255,255,.12),transparent 40%);pointer-events:none}
-header .brand{position:relative;z-index:1}
-header h1{margin:0;font-size:clamp(1.8rem,6vw,3rem);font-weight:900;letter-spacing:-.5px}
+header{background:linear-gradient(135deg,var(--lapis),#2a4aa8);color:#fff;padding:22px 16px 0;text-align:center}
+header h1{margin:0;font-size:clamp(1.8rem,6vw,3rem);font-weight:900}
 header p{margin:4px 0 18px;opacity:.85;font-size:.95rem}
-nav{display:flex;gap:4px;justify-content:center;flex-wrap:wrap;position:relative;z-index:1}
-nav button{background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:14px 14px 0 0;padding:9px 14px;font-size:.9rem}
+nav{display:flex;gap:4px;justify-content:center;flex-wrap:wrap}
+nav button{background:rgba(255,255,255,.12);color:#fff;border-radius:14px 14px 0 0;padding:9px 14px;font-size:.9rem}
 nav button.on{background:var(--bg);color:var(--ink);font-weight:700}
-nav button:hover{background:rgba(255,255,255,.25)}
-nav button.on:hover{background:var(--bg)}
 main{max-width:1100px;margin:auto;padding:18px 14px 60px}
 .box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:16px}
-.box h2{font-size:1.15rem;margin:0 0 12px;font-weight:800;display:flex;align-items:center;gap:8px}
-.box h2 .tag{font-size:.7rem;background:var(--soft);color:var(--mute);padding:2px 8px;border-radius:20px;font-weight:600}
+.box h2{font-size:1.15rem;margin:0 0 12px;font-weight:800}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.row>*{flex:0 1 auto}
-.row input:not([type=file]):not([type=checkbox]),.row select{flex:1 1 160px;min-width:0}
+.row input:not([type=file]),.row select{flex:1 1 160px;min-width:0}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:18px}
-.stats .stat{background:var(--card);border-radius:14px;padding:14px;border-inline-start:6px solid var(--gold);box-shadow:0 2px 8px rgba(0,0,0,.04)}
-.stats .stat b{display:block;font-size:1.35rem;font-weight:800;margin-top:2px}
+.stats .stat{background:var(--card);border-radius:14px;padding:14px;border-inline-start:6px solid var(--gold)}
+.stats .stat b{display:block;font-size:1.35rem;font-weight:800}
 .stats .stat span{font-size:.82rem;color:var(--mute)}
 .arches{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
-.arches button{height:150px;border-radius:80px 80px 14px 14px;background:linear-gradient(var(--teal),var(--lapis));border:4px double var(--gold);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-weight:600}
+.arches button{height:150px;border-radius:80px 80px 14px 14px;background:linear-gradient(var(--teal),var(--lapis));border:4px double var(--gold);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
 .arches button b{font-size:1.15rem;font-weight:900}
 .arches button small{opacity:.85;font-size:.78rem}
-.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:10px}
+.scroll{overflow-x:auto;border-radius:10px}
 table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:.9rem}
 th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right}
-th{background:var(--soft);font-weight:700;font-size:.82rem;color:var(--mute);position:sticky;top:0}
-tr:hover td{background:var(--soft)}
+th{background:var(--soft);font-weight:700;font-size:.82rem;color:var(--mute)}
 .neg{color:var(--red);font-weight:700}
 .pos{color:var(--green);font-weight:700}
 .void{text-decoration:line-through;opacity:.5}
@@ -60,13 +50,13 @@ tr:hover td{background:var(--soft)}
 .badge.red{background:rgba(194,59,75,.12);color:var(--red)}
 .badge.green{background:rgba(30,142,90,.12);color:var(--green)}
 .empty{text-align:center;color:var(--mute);padding:24px;font-size:.9rem}
-#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;font-size:.9rem;opacity:0;pointer-events:none;transition:.25s;z-index:200;box-shadow:0 8px 30px rgba(0,0,0,.25)}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;font-size:.9rem;opacity:0;pointer-events:none;transition:.25s;z-index:200}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 #toast.err{background:var(--red);color:#fff}
 #toast.ok{background:var(--green);color:#fff}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;padding:16px;z-index:150}
 .modal.open{display:flex}
-.modal .sheet{background:var(--card);border-radius:18px;padding:20px;width:min(560px,100%);max-height:90vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.modal .sheet{background:var(--card);border-radius:18px;padding:20px;width:min(560px,100%);max-height:90vh;overflow:auto}
 .modal h3{margin:0 0 12px;font-weight:800}
 .modal .close{float:left;background:transparent;color:var(--mute);font-size:1.3rem;padding:0 6px}
 #receipt{display:none}
@@ -82,120 +72,110 @@ header,main,nav,#toast,.modal{display:none !important}
 header{padding:16px 10px 0}
 nav button{padding:8px 11px;font-size:.82rem}
 main{padding:12px 10px 60px}
-.box{padding:13px;border-radius:14px}
+.box{padding:13px}
 .arches{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}
 .arches button{height:120px}
-.row input:not([type=file]):not([type=checkbox]),.row select{flex:1 1 100%}
+.row input:not([type=file]),.row select{flex:1 1 100%}
 }
 </style>
 </head>
 <body>
 <header>
-  <div class="brand">
-    <h1>مدرسه سروش</h1>
-    <p>دبیرستان پسرانه — از پیش‌دبستانی تا پایه نهم</p>
-  </div>
+  <h1>مدرسه سروش</h1>
+  <p>دبیرستان پسرانه — از پیش‌دبستانی تا پایه نهم</p>
   <nav id="nav"></nav>
 </header>
 <main id="app"></main>
 <div id="receipt"></div>
 <div id="toast"></div>
 <div class="modal" id="modal"><div class="sheet" id="modalBody"></div></div>
+
 <script>
-const G=['پیش‌دبستانی','اول','دوم','سوم','چهارم','پنجم','ششم','هفتم','هشتم','نهم'];
-const KEY='soroush-v2';
-const OLD='soroush-v1';
-let D=defaultDB();
-let tab='home',grade='',q='',sortBy='name',sortDir=1,filterDebt='';
-function defaultDB(){
-  return {students:[],pays:[],costs:[],installments:[],attendance:[],grades:[],fees:G.map(()=>0),seq:1000,settings:{school:'دبیرستان پسرانه سروش',year:'۱۴۰۴-۱۴۰۵'},terms:[{id:'t1',name:'نوبت اول'},{id:'t2',name:'نوبت دوم'}]};
-}
-(function init(){
+var G=['پیش‌دبستانی','اول','دوم','سوم','چهارم','پنجم','ششم','هفتم','هشتم','نهم'];
+var KEY='soroush-v2';
+var D={students:[],pays:[],costs:[],installments:[],attendance:[],grades:[],fees:G.map(function(){return 0}),seq:1000,settings:{school:'دبیرستان پسرانه سروش',year:'۱۴۰۴-۱۴۰۵'},terms:[{id:'t1',name:'نوبت اول'},{id:'t2',name:'نوبت دوم'}]};
+var tab='home',grade='',q='',sortBy='name',sortDir=1,filterDebt='';
+
+try{
+  var saved=localStorage.getItem(KEY);
+  if(saved){var p=JSON.parse(saved);for(var k in p)D[k]=p[k];}
+}catch(e){}
+
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})}
+function en(s){return String(s==null?'':s).replace(/[۰-۹]/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)}).replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)})}
+function num(s){var v=+en(s).replace(/[,٬\s]/g,'');if(isNaN(v))return 0;return Math.max(0,Math.round(v))}
+function fa(n){return Number(n||0).toLocaleString('fa-IR')+' تومان'}
+function faNum(n){return Number(n||0).toLocaleString('fa-IR')}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function today(){
   try{
-    const s=localStorage.getItem(KEY);
-    if(s){D=Object.assign(defaultDB(),JSON.parse(s));}
-    else{
-      const o=localStorage.getItem(OLD);
-      if(o){
-        const x=JSON.parse(o);
-        D.students=x.students||[];D.pays=x.pays||[];D.costs=x.costs||[];
-        D.fees=Array.isArray(x.fees)?x.fees:G.map(()=>0);
-        D.seq=x.seq||1000;
-        saveLocal();
-      }
-    }
-  }catch(e){console.warn('init',e)}
-  render();
-})();
-const $=id=>document.getElementById(id);
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const en=s=>String(s??'').replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
-const num=s=>{const v=+en(s).replace(/[,٬\s]/g,'');return isNaN(v)?0:Math.max(0,Math.round(v))};
-const fa=n=>Number(n||0).toLocaleString('fa-IR')+' تومان';
-const faNum=n=>Number(n||0).toLocaleString('fa-IR');
-const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-function jalaliToday(){
-  try{
-    const parts=new Intl.DateTimeFormat('fa-IR-u-nu-latn',{year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()).split('/');
-    return `${parts[0]}/${parts[1].padStart(2,'0')}/${parts[2].padStart(2,'0')}`;
+    var parts=new Intl.DateTimeFormat('fa-IR-u-nu-latn',{year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()).split('/');
+    return parts[0]+'/'+parts[1].padStart(2,'0')+'/'+parts[2].padStart(2,'0');
   }catch(e){
-    const d=new Date();
-    return `${d.getFullYear()}/${String(d.getMonth()+1).padStart(2,'0')}/${String(d.getDate()).padStart(2,'0')}`;
+    var d=new Date();
+    return d.getFullYear()+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+String(d.getDate()).padStart(2,'0');
   }
 }
-const today=jalaliToday;
 function monthKey(dateStr){
-  const s=en(dateStr).replace(/[-.]/g,'/');
-  const m=s.match(/^(\d{4})\/(\d{1,2})/);
-  return m?`${m[1]}/${m[2].padStart(2,'0')}`:'نامشخص';
+  var s=en(dateStr).replace(/[-.]/g,'/');
+  var m=s.match(/^(\d{4})\/(\d{1,2})/);
+  return m?m[1]+'/'+m[2].padStart(2,'0'):'نامشخص';
 }
-const paid=id=>D.pays.filter(p=>p.sid===id&&!p.void).reduce((a,p)=>a+p.amount,0);
-const due=s=>Math.max(0,(D.fees[s.grade]||0)-(s.discount||0));
-const debt=s=>due(s)-paid(s.id);
-const sum=a=>a.reduce((t,x)=>t+x,0);
-const name=id=>{const s=D.students.find(x=>x.id===id);return s?s.first+' '+s.last:'—'};
-const getStudent=id=>D.students.find(x=>x.id===id);
-let toastT;
-function toast(msg,type='ok'){
-  const t=$('toast');
-  t.textContent=msg;
-  t.className='show '+type;
-  clearTimeout(toastT);
-  toastT=setTimeout(()=>t.className='',2600);
+function paid(id){var t=0;D.pays.forEach(function(p){if(p.sid===id&&!p.void)t+=p.amount});return t}
+function due(s){return Math.max(0,(D.fees[s.grade]||0)-(s.discount||0))}
+function debt(s){return due(s)-paid(s.id)}
+function sum(a){var t=0;a.forEach(function(x){t+=x});return t}
+function name(id){var s=getStudent(id);return s?s.first+' '+s.last:'—'}
+function getStudent(id){for(var i=0;i<D.students.length;i++)if(D.students[i].id===id)return D.students[i];return null}
+
+var toastT;
+function toast(msg,type){
+  var t=$('toast');t.textContent=msg;t.className='show '+(type||'ok');
+  clearTimeout(toastT);toastT=setTimeout(function(){t.className=''},2600);
 }
 function openModal(html){
-  $('modalBody').innerHTML=`<button class="close" onclick="closeModal()">✕</button>`+html;
+  $('modalBody').innerHTML='<button class="close" onclick="closeModal()">✕</button>'+html;
   $('modal').classList.add('open');
 }
 function closeModal(){$('modal').classList.remove('open')}
-$('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
-function saveLocal(){
-  try{localStorage.setItem(KEY,JSON.stringify(D))}
-  catch(e){toast('ذخیره نشد!','err')}
+$('modal').addEventListener('click',function(e){if(e.target.id==='modal')closeModal()});
+
+function save(){
+  try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){toast('ذخیره نشد!','err')}
+  render();
 }
-function save(){saveLocal();render()}
-const tabs={home:'خانه',students:'دانش‌آموزان',pay:'مالی',att:'حضور و غیاب',grades:'نمرات',report:'گزارش‌ها',set:'تنظیمات'};
+
+var tabs={home:'خانه',students:'دانش‌آموزان',pay:'مالی',att:'حضور و غیاب',grades:'نمرات',report:'گزارش‌ها',set:'تنظیمات'};
+
 function render(){
-  $('nav').innerHTML=Object.entries(tabs).map(([k,v])=>
-    `<button class="${k===tab?'on':''}" onclick="go('${k}')">${v}</button>`
-  ).join('');
+  var n='';
+  for(var k in tabs)n+='<button class="'+(k===tab?'on':'')+'" onclick="go(\''+k+'\')">'+tabs[k]+'</button>';
+  $('nav').innerHTML=n;
   $('app').innerHTML=views[tab]();
 }
 function go(t){tab=t;render();window.scrollTo(0,0)}
-const table=(h,rows)=>rows.length
-  ?`<div class="scroll"><table><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`
-  :`<div class="empty">هنوز موردی ثبت نشده است.</div>`;
-const opts=(sel,all)=>(all?'<option value="">همه پایه‌ها</option>':'')+
-  G.map((g,i)=>`<option value="${i}" ${String(i)===String(sel)?'selected':''}>${g}</option>`).join('');
+
+function table(h,rows){
+  if(!rows.length)return '<div class="empty">هنوز موردی ثبت نشده است.</div>';
+  var s='<div class="scroll"><table><thead><tr>';
+  h.forEach(function(x){s+='<th>'+x+'</th>'});
+  s+='</tr></thead><tbody>'+rows.join('')+'</tbody></table></div>';
+  return s;
+}
+function opts(sel,all){
+  var s=all?'<option value="">همه پایه‌ها</option>':'';
+  G.forEach(function(g,i){s+='<option value="'+i+'" '+(String(i)===String(sel)?'selected':'')+'>'+g+'</option>'});
+  return s;
+}
 function list(){
-  let a=D.students.filter(s=>
-    (grade===''||s.grade==grade)&&
-    (s.first+' '+s.last+' '+s.code+' '+s.phone).includes(q)
-  );
-  if(filterDebt==='debt')a=a.filter(s=>debt(s)>0);
-  if(filterDebt==='paid')a=a.filter(s=>debt(s)<=0);
-  a.sort((x,y)=>{
-    let r=0;
+  var a=D.students.filter(function(s){
+    return (grade===''||s.grade==grade)&&(s.first+' '+s.last+' '+s.code+' '+s.phone).indexOf(q)>=0;
+  });
+  if(filterDebt==='debt')a=a.filter(function(s){return debt(s)>0});
+  if(filterDebt==='paid')a=a.filter(function(s){return debt(s)<=0});
+  a.sort(function(x,y){
+    var r=0;
     if(sortBy==='name')r=(x.first+' '+x.last).localeCompare(y.first+' '+y.last,'fa');
     else if(sortBy==='debt')r=debt(x)-debt(y);
     else if(sortBy==='grade')r=x.grade-y.grade;
@@ -203,526 +183,435 @@ function list(){
   });
   return a;
 }
-const views={
-home(){
-  const inc=sum(D.pays.filter(p=>!p.void).map(p=>p.amount));
-  const out=sum(D.costs.map(c=>c.amount));
-  const totalDebt=sum(D.students.map(s=>Math.max(0,debt(s))));
-  const todayStr=today();
-  const todayAtt=D.attendance.filter(a=>a.date===todayStr);
-  const presentToday=todayAtt.filter(a=>a.status==='present').length;
-  return `
-  <div class="stats">
-    <div class="stat"><span>دانش‌آموزان</span><b>${faNum(D.students.length)}</b></div>
-    <div class="stat"><span>دریافتی</span><b>${fa(inc)}</b></div>
-    <div class="stat"><span>مانده مطالبات</span><b>${fa(totalDebt)}</b></div>
-    <div class="stat"><span>موجودی</span><b class="${inc-out<0?'neg':'pos'}">${fa(inc-out)}</b></div>
-    <div class="stat"><span>حاضرین امروز</span><b>${faNum(presentToday)} / ${faNum(D.students.length)}</b></div>
-  </div>
-  <div class="box">
-    <h2>پایه‌ها <span class="tag">${todayStr}</span></h2>
-    <div class="arches">
-      ${G.map((g,i)=>`<button onclick="grade='${i}';q='';filterDebt='';go('students')">
-        <b>${g}</b><small>${faNum(D.students.filter(s=>s.grade==i).length)} دانش‌آموز</small>
-      </button>`).join('')}
-    </div>
-  </div>
-  <div class="box">
-    <h2>اقساط سررسیدشده</h2>
-    ${table(['دانش‌آموز','پایه','عنوان','مبلغ','سررسید','وضعیت'],
-      D.installments.filter(i=>!i.paid&&en(i.dueDate)<=en(todayStr)).map(i=>{
-        const s=getStudent(i.sid);if(!s)return '';
-        return `<tr><td>${esc(s.first+' '+s.last)}</td><td>${G[s.grade]}</td><td>${esc(i.title)}</td><td>${fa(i.amount)}</td><td>${esc(i.dueDate)}</td><td><span class="badge red">سررسید گذشته</span></td></tr>`;
-      }))}
-  </div>`;
-},
-students(){
-  return `
-  <div class="box">
-    <h2>افزودن دانش‌آموز</h2>
-    <div class="row">
-      <select id="g">${opts(grade===''?0:grade)}</select>
-      <input id="f" placeholder="نام">
-      <input id="l" placeholder="نام خانوادگی">
-      <input id="c" placeholder="کد ملی">
-      <input id="ph" placeholder="تلفن ولی">
-      <input id="ds" placeholder="تخفیف (تومان)">
-      <button onclick="addOne()">ثبت</button>
-    </div>
-  </div>
-  <div class="box">
-    <h2>ورود گروهی از اکسل</h2>
-    <div class="row">
-      <select id="ig">${opts(grade===''?0:grade)}</select>
-      <input type="file" id="file" accept=".xlsx,.xls,.csv" onchange="importX(this)">
-      <button class="alt" onclick="sample()">دانلود نمونه</button>
-    </div>
-  </div>
-  <div class="box">
-    <h2>لیست دانش‌آموزان <span class="tag">${faNum(list().length)} نفر</span></h2>
-    <div class="row" style="margin-bottom:10px">
-      <select onchange="grade=this.value;render()">${opts(grade,1)}</select>
-      <input value="${esc(q)}" placeholder="جستجو..." onchange="q=this.value;render()">
-      <select onchange="filterDebt=this.value;render()">
-        <option value="">همه</option>
-        <option value="debt" ${filterDebt==='debt'?'selected':''}>بدهکار</option>
-        <option value="paid" ${filterDebt==='paid'?'selected':''}>تسویه</option>
-      </select>
-      <select onchange="sortBy=this.value;render()">
-        <option value="name" ${sortBy==='name'?'selected':''}>مرتب‌سازی: نام</option>
-        <option value="debt" ${sortBy==='debt'?'selected':''}>مرتب‌سازی: بدهی</option>
-        <option value="grade" ${sortBy==='grade'?'selected':''}>مرتب‌سازی: پایه</option>
-      </select>
-      <button class="ghost" onclick="sortDir*=-1;render()" title="معکوس">⇅</button>
-      <button onclick="exportList()">خروجی اکسل</button>
-    </div>
-    ${table(['نام','پایه','کد ملی','تلفن','شهریه','پرداختی','مانده','عملیات'],
-      list().map(s=>`<tr>
-        <td><a href="javascript:openStudent('${s.id}')" style="color:var(--teal);text-decoration:none;font-weight:600">${esc(s.first+' '+s.last)}</a></td>
-        <td>${G[s.grade]}</td><td>${esc(s.code)}</td><td>${esc(s.phone)}</td>
-        <td>${fa(due(s))}</td><td>${fa(paid(s.id))}</td>
-        <td class="${debt(s)>0?'neg':'pos'}">${fa(debt(s))}</td>
-        <td><button class="ghost" onclick="openStudent('${s.id}')" title="کارت">📋</button>
-          <button class="ghost" onclick="disc('${s.id}')" title="تخفیف">٪</button>
-          <button class="del" onclick="delS('${s.id}')" title="حذف">✕</button></td></tr>`))}
-  </div>`;
-},
-pay(){
-  const inc=sum(D.pays.filter(p=>!p.void).map(p=>p.amount));
-  return `
-  <div class="box">
-    <h2>ثبت دریافت</h2>
-    <div class="row">
-      <select id="ps">${D.students.map(s=>`<option value="${s.id}">${esc(s.first+' '+s.last)} (${G[s.grade]}) — مانده: ${fa(debt(s))}</option>`).join('')}</select>
-      <input id="pa" placeholder="مبلغ (تومان)" inputmode="numeric">
-      <select id="pm"><option>کارت‌خوان</option><option>واریز بانکی</option><option>نقدی</option><option>چک</option></select>
-      <input id="pn" placeholder="شماره پیگیری/چک">
-      <input id="pd" value="${today()}" placeholder="تاریخ">
-      <button onclick="addPay()">ثبت دریافت</button>
-    </div>
-  </div>
-  <div class="box">
-    <h2>اقساط شهریه</h2>
-    <div class="row">
-      <select id="is">${D.students.map(s=>`<option value="${s.id}">${esc(s.first+' '+s.last)}</option>`).join('')}</select>
-      <input id="it" placeholder="عنوان قسط">
-      <input id="ia" placeholder="مبلغ (تومان)" inputmode="numeric">
-      <input id="idue" value="${today()}" placeholder="سررسید">
-      <button onclick="addInstallment()">افزودن قسط</button>
-    </div>
-    <div style="margin-top:12px">
-      ${table(['دانش‌آموز','عنوان','مبلغ','سررسید','وضعیت','عملیات'],
-        D.installments.slice().reverse().map(i=>{
-          const s=getStudent(i.sid);if(!s)return '';
-          const overdue=!i.paid&&en(i.dueDate)<=en(today());
-          return `<tr class="${i.paid?'void':''}">
-            <td>${esc(s.first+' '+s.last)}</td><td>${esc(i.title)}</td>
-            <td>${fa(i.amount)}</td><td>${esc(i.dueDate)}</td>
-            <td>${i.paid?'<span class="badge green">پرداخت‌شده</span>':overdue?'<span class="badge red">سررسید گذشته</span>':'<span class="badge">در انتظار</span>'}</td>
-            <td>${i.paid?'':`<button class="alt" onclick="markInstallment('${i.id}')">پرداخت شد</button>`}
-              <button class="del" onclick="delInstallment('${i.id}')">✕</button></td></tr>`;
-        }))}
-    </div>
-  </div>
-  <div class="box">
-    <h2>تاریخچه دریافت‌ها <span class="tag">${fa(inc)}</span></h2>
-    ${table(['رسید','تاریخ','دانش‌آموز','مبلغ','روش','پیگیری','عملیات'],
-      D.pays.slice().reverse().map(p=>`<tr class="${p.void?'void':''}">
-        <td>${p.no}</td><td>${esc(p.date)}</td><td>${esc(name(p.sid))}</td>
-        <td>${fa(p.amount)}</td><td>${p.method}</td><td>${esc(p.note)}</td>
-        <td>${p.void?'<span class="badge">باطل</span>':`<button class="ghost" onclick="receipt(${p.no})">🖨 چاپ</button>
-          <button class="del" onclick="voidPay(${p.no})">ابطال</button>`}</td></tr>`))}
-  </div>`;
-},
-att(){
-  const date=D.attDate||today();
-  const recs={};D.attendance.filter(a=>a.date===date).forEach(a=>recs[a.sid]=a.status);
-  const sts=D.students.filter(s=>grade===''||s.grade==grade);
-  return `
-  <div class="box">
-    <h2>ثبت حضور و غیاب روزانه</h2>
-    <div class="row">
-      <select onchange="grade=this.value;render()">${opts(grade,1)}</select>
-      <input value="${esc(date)}" onchange="D.attDate=this.value;render()" placeholder="تاریخ">
-      <button onclick="D.attDate=today();render()">امروز</button>
-      <button class="alt" onclick="markAll('present')">همه حاضر</button>
-      <button class="ghost" onclick="saveAttendance()">ذخیره</button>
-    </div>
-    <div class="scroll" style="margin-top:12px">
-      <table><thead><tr><th>دانش‌آموز</th><th>پایه</th><th>وضعیت</th></tr></thead><tbody>
-        ${sts.map(s=>`<tr><td>${esc(s.first+' '+s.last)}</td><td>${G[s.grade]}</td>
-          <td><select data-sid="${s.id}" class="attSel">
-            <option value="present" ${recs[s.id]==='present'?'selected':''}>حاضر</option>
-            <option value="absent" ${recs[s.id]==='absent'?'selected':''}>غایب</option>
-            <option value="late" ${recs[s.id]==='late'?'selected':''}>تأخیر</option>
-          </select></td></tr>`).join('')}
-      </tbody></table>
-    </div>
-  </div>
-  <div class="box">
-    <h2>گزارش حضور و غیاب</h2>
-    ${table(['تاریخ','دانش‌آموز','وضعیت'],
-      D.attendance.slice().reverse().slice(0,200).map(a=>{
-        const s=getStudent(a.sid);if(!s)return '';
-        const lbl={present:'حاضر',absent:'غایب',late:'تأخیر'}[a.status]||a.status;
-        return `<tr><td>${esc(a.date)}</td><td>${esc(s.first+' '+s.last)}</td><td>${lbl}</td></tr>`;
-      }))}
-  </div>`;
-},
-grades(){
-  const term=D.currentTerm||D.terms[0].id;
-  return `
-  <div class="box">
-    <h2>ثبت نمره</h2>
-    <div class="row">
-      <select id="grS">${D.students.map(s=>`<option value="${s.id}">${esc(s.first+' '+s.last)}</option>`).join('')}</select>
-      <select id="grT">${D.terms.map(t=>`<option value="${t.id}" ${t.id===term?'selected':''}>${esc(t.name)}</option>`).join('')}</select>
-      <input id="grSub" placeholder="درس">
-      <input id="grVal" placeholder="نمره (۰ تا ۲۰)" inputmode="decimal">
-      <button onclick="addGrade()">ثبت</button>
-    </div>
-  </div>
-  <div class="box">
-    <h2>نمرات ثبت‌شده</h2>
-    ${table(['دانش‌آموز','نوبت','درس','نمره','عملیات'],
-      D.grades.slice().reverse().map(g=>{
-        const s=getStudent(g.sid);if(!s)return '';
-        const t=D.terms.find(x=>x.id===g.term);
-        return `<tr><td>${esc(s.first+' '+s.last)}</td><td>${esc(t?t.name:'')}</td>
-          <td>${esc(g.subject)}</td><td class="${g.value<10?'neg':''}">${faNum(g.value)}</td>
-          <td><button class="del" onclick="delGrade('${g.id}')">✕</button></td></tr>`;
-      }))}
-  </div>
-  <div class="box">
-    <h2>کارنامه</h2>
-    <div class="row">
-      <select id="repS">${D.students.map(s=>`<option value="${s.id}">${esc(s.first+' '+s.last)}</option>`).join('')}</select>
-      <select id="repT">${D.terms.map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join('')}</select>
-      <button onclick="showReport()">نمایش</button>
-    </div>
-    <div id="reportOut" style="margin-top:12px"></div>
-  </div>`;
-},
-report(){
-  const month={};
-  const add=(d,k,v)=>{const m=monthKey(d);(month[m]??={i:0,o:0})[k]+=v};
-  D.pays.filter(p=>!p.void).forEach(p=>add(p.date,'i',p.amount));
-  D.costs.forEach(c=>add(c.date,'o',c.amount));
-  return `
-  <div class="box">
-    <div class="row">
-      <button onclick="exportAll()">دانلود گزارش کامل اکسل</button>
-      <button class="alt" onclick="printDebtors()">چاپ لیست بدهکاران</button>
-    </div>
-  </div>
-  <div class="box">
-    <h2>عملکرد ماهانه</h2>
-    ${table(['ماه','درآمد','هزینه','تراز'],
-      Object.keys(month).sort().reverse().map(m=>`<tr>
-        <td>${esc(m)}</td><td>${fa(month[m].i)}</td><td>${fa(month[m].o)}</td>
-        <td class="${month[m].i<month[m].o?'neg':'pos'}">${fa(month[m].i-month[m].o)}</td></tr>`))}
-  </div>
-  <div class="box">
-    <h2>وضعیت پایه‌ها</h2>
-    ${table(['پایه','تعداد','کل شهریه','وصول‌شده','مانده'],
-      G.map((g,i)=>{
-        const a=D.students.filter(s=>s.grade==i);
-        return `<tr><td>${g}</td><td>${faNum(a.length)}</td>
-          <td>${fa(sum(a.map(due)))}</td>
-          <td>${fa(sum(a.map(s=>paid(s.id))))}</td>
-          <td>${fa(sum(a.map(s=>Math.max(0,debt(s)))))}</td></tr>`;
-      }))}
-  </div>
-  <div class="box">
-    <h2>بدهکاران</h2>
-    ${table(['نام','پایه','تلفن ولی','بدهی'],
-      D.students.filter(s=>debt(s)>0).sort((a,b)=>debt(b)-debt(a)).map(s=>`<tr>
-        <td>${esc(s.first+' '+s.last)}</td><td>${G[s.grade]}</td>
-        <td>${esc(s.phone)}</td><td class="neg">${fa(debt(s))}</td></tr>`))}
-  </div>
-  <div class="box">
-    <h2>هزینه‌ها</h2>
-    <div class="row">
-      <select id="ck"><option>حقوق</option><option>اجاره</option><option>قبوض</option><option>تجهیزات</option><option>تعمیرات</option><option>سایر</option></select>
-      <input id="ct" placeholder="شرح">
-      <input id="ca" placeholder="مبلغ (تومان)" inputmode="numeric">
-      <input id="cd" value="${today()}" placeholder="تاریخ">
-      <button onclick="addCost()">ثبت هزینه</button>
-    </div>
-    <div style="margin-top:12px">
-      ${table(['تاریخ','دسته','شرح','مبلغ','عملیات'],
-        D.costs.slice().reverse().map(c=>`<tr>
-          <td>${esc(c.date)}</td><td>${c.kind}</td><td>${esc(c.text)}</td>
-          <td>${fa(c.amount)}</td>
-          <td><button class="del" onclick="delC('${c.id}')">✕</button></td></tr>`))}
-    </div>
-  </div>`;
-},
-set(){
-  return `
-  <div class="box">
-    <h2>شهریه سالانه هر پایه (تومان)</h2>
-    <div class="stats">
-      ${G.map((g,i)=>`<label style="display:block;font-size:.85rem">${g}
-        <input style="width:100%;margin-top:4px" value="${D.fees[i]||0}" inputmode="numeric"
-          onchange="D.fees[${i}]=num(this.value);save()"></label>`).join('')}
-    </div>
-  </div>
-  <div class="box">
-    <h2>تنظیمات مدرسه</h2>
-    <div class="row">
-      <label>نام مدرسه: <input value="${esc(D.settings.school)}" onchange="D.settings.school=this.value;save()"></label>
-      <label>سال تحصیلی: <input value="${esc(D.settings.year)}" onchange="D.settings.year=this.value;save()"></label>
-    </div>
-  </div>
-  <div class="box">
-    <h2>نوبت‌های تحصیلی</h2>
-    <div class="row">
-      <input id="termName" placeholder="نام نوبت (مثلاً نوبت سوم)">
-      <button onclick="addTerm()">افزودن نوبت</button>
-    </div>
-    <div style="margin-top:10px">${D.terms.map(t=>`<span class="badge" style="margin:3px">${esc(t.name)}
-      <button class="del" style="padding:2px 6px;font-size:.7rem" onclick="delTerm('${t.id}')">✕</button></span>`).join('')}</div>
-  </div>
-  <div class="box">
-    <h2>پشتیبان‌گیری</h2>
-    <div class="row">
-      <button onclick="backup()">دانلود پشتیبان (JSON)</button>
-      <label class="ghost" style="padding:8px 14px;border-radius:10px;cursor:pointer">
-        بازیابی: <input type="file" accept=".json" onchange="restore(this)" style="border:0;padding:0">
-      </label>
-      <button class="del" onclick="resetAll()">پاک کردن همه داده‌ها</button>
-    </div>
-  </div>`;
-}
+
+var views={};
+
+views.home=function(){
+  var inc=sum(D.pays.filter(function(p){return !p.void}).map(function(p){return p.amount}));
+  var out=sum(D.costs.map(function(c){return c.amount}));
+  var td=sum(D.students.map(function(s){return Math.max(0,debt(s))}));
+  var t=today();
+  var ta=D.attendance.filter(function(a){return a.date===t});
+  var pt=ta.filter(function(a){return a.status==='present'}).length;
+  var arch=G.map(function(g,i){
+    var cnt=D.students.filter(function(s){return s.grade==i}).length;
+    return '<button onclick="grade=\''+i+'\';q=\'\';filterDebt=\'\';go(\'students\')"><b>'+g+'</b><small>'+faNum(cnt)+' دانش‌آموز</small></button>';
+  }).join('');
+  return '<div class="stats">'+
+    '<div class="stat"><span>دانش‌آموزان</span><b>'+faNum(D.students.length)+'</b></div>'+
+    '<div class="stat"><span>دریافتی</span><b>'+fa(inc)+'</b></div>'+
+    '<div class="stat"><span>مانده مطالبات</span><b>'+fa(td)+'</b></div>'+
+    '<div class="stat"><span>موجودی</span><b class="'+(inc-out<0?'neg':'pos')+'">'+fa(inc-out)+'</b></div>'+
+    '<div class="stat"><span>حاضرین امروز</span><b>'+faNum(pt)+' / '+faNum(D.students.length)+'</b></div>'+
+    '</div>'+
+    '<div class="box"><h2>پایه‌ها — '+t+'</h2><div class="arches">'+arch+'</div></div>'+
+    '<div class="box"><h2>اقساط سررسیدشده</h2>'+
+    table(['دانش‌آموز','پایه','عنوان','مبلغ','سررسید','وضعیت'],
+      D.installments.filter(function(i){return !i.paid&&en(i.dueDate)<=en(t)}).map(function(i){
+        var s=getStudent(i.sid);if(!s)return '';
+        return '<tr><td>'+esc(s.first+' '+s.last)+'</td><td>'+G[s.grade]+'</td><td>'+esc(i.title)+'</td><td>'+fa(i.amount)+'</td><td>'+esc(i.dueDate)+'</td><td><span class="badge red">سررسید گذشته</span></td></tr>';
+      }))+'</div>';
 };
-function student(g,f,l,c,ph,ds){
-  f=String(f??'').trim();l=String(l??'').trim();c=en(c).trim();
+
+views.students=function(){
+  return '<div class="box"><h2>افزودن دانش‌آموز</h2><div class="row">'+
+    '<select id="g">'+opts(grade===''?0:grade)+'</select>'+
+    '<input id="f" placeholder="نام"><input id="l" placeholder="نام خانوادگی">'+
+    '<input id="c" placeholder="کد ملی"><input id="ph" placeholder="تلفن ولی">'+
+    '<input id="ds" placeholder="تخفیف (تومان)"><button onclick="addOne()">ثبت</button></div></div>'+
+    '<div class="box"><h2>ورود گروهی از اکسل</h2><div class="row">'+
+    '<select id="ig">'+opts(grade===''?0:grade)+'</select>'+
+    '<input type="file" id="file" accept=".xlsx,.xls,.csv" onchange="importX(this)">'+
+    '<button class="alt" onclick="sample()">دانلود نمونه</button></div></div>'+
+    '<div class="box"><h2>لیست دانش‌آموزان ('+faNum(list().length)+' نفر)</h2>'+
+    '<div class="row" style="margin-bottom:10px">'+
+    '<select onchange="grade=this.value;render()">'+opts(grade,1)+'</select>'+
+    '<input value="'+esc(q)+'" placeholder="جستجو..." onchange="q=this.value;render()">'+
+    '<select onchange="filterDebt=this.value;render()"><option value="">همه</option><option value="debt" '+(filterDebt==='debt'?'selected':'')+'>بدهکار</option><option value="paid" '+(filterDebt==='paid'?'selected':'')+'>تسویه</option></select>'+
+    '<select onchange="sortBy=this.value;render()"><option value="name" '+(sortBy==='name'?'selected':'')+'>مرتب: نام</option><option value="debt" '+(sortBy==='debt'?'selected':'')+'>مرتب: بدهی</option><option value="grade" '+(sortBy==='grade'?'selected':'')+'>مرتب: پایه</option></select>'+
+    '<button class="ghost" onclick="sortDir*=-1;render()">⇅</button>'+
+    '<button onclick="exportList()">خروجی اکسل</button></div>'+
+    table(['نام','پایه','کد ملی','تلفن','شهریه','پرداختی','مانده','عملیات'],
+      list().map(function(s){
+        return '<tr><td><a href="javascript:openStudent(\''+s.id+'\')" style="color:var(--teal);text-decoration:none;font-weight:600">'+esc(s.first+' '+s.last)+'</a></td>'+
+          '<td>'+G[s.grade]+'</td><td>'+esc(s.code)+'</td><td>'+esc(s.phone)+'</td>'+
+          '<td>'+fa(due(s))+'</td><td>'+fa(paid(s.id))+'</td>'+
+          '<td class="'+(debt(s)>0?'neg':'pos')+'">'+fa(debt(s))+'</td>'+
+          '<td><button class="ghost" onclick="openStudent(\''+s.id+'\')">📋</button> '+
+          '<button class="ghost" onclick="disc(\''+s.id+'\')">٪</button> '+
+          '<button class="del" onclick="delS(\''+s.id+'\')">✕</button></td></tr>';
+      }))+'</div>';
+};
+
+views.pay=function(){
+  var inc=sum(D.pays.filter(function(p){return !p.void}).map(function(p){return p.amount}));
+  return '<div class="box"><h2>ثبت دریافت</h2><div class="row">'+
+    '<select id="ps">'+D.students.map(function(s){return '<option value="'+s.id+'">'+esc(s.first+' '+s.last)+' ('+G[s.grade]+') — مانده: '+fa(debt(s))+'</option>'}).join('')+'</select>'+
+    '<input id="pa" placeholder="مبلغ (تومان)" inputmode="numeric">'+
+    '<select id="pm"><option>کارت‌خوان</option><option>واریز بانکی</option><option>نقدی</option><option>چک</option></select>'+
+    '<input id="pn" placeholder="شماره پیگیری/چک">'+
+    '<input id="pd" value="'+today()+'" placeholder="تاریخ">'+
+    '<button onclick="addPay()">ثبت دریافت</button></div></div>'+
+    '<div class="box"><h2>اقساط شهریه</h2><div class="row">'+
+    '<select id="is">'+D.students.map(function(s){return '<option value="'+s.id+'">'+esc(s.first+' '+s.last)+'</option>'}).join('')+'</select>'+
+    '<input id="it" placeholder="عنوان قسط"><input id="ia" placeholder="مبلغ (تومان)" inputmode="numeric">'+
+    '<input id="idue" value="'+today()+'" placeholder="سررسید">'+
+    '<button onclick="addInstallment()">افزودن قسط</button></div>'+
+    '<div style="margin-top:12px">'+
+    table(['دانش‌آموز','عنوان','مبلغ','سررسید','وضعیت','عملیات'],
+      D.installments.slice().reverse().map(function(i){
+        var s=getStudent(i.sid);if(!s)return '';
+        var overdue=!i.paid&&en(i.dueDate)<=en(today());
+        return '<tr class="'+(i.paid?'void':'')+'"><td>'+esc(s.first+' '+s.last)+'</td><td>'+esc(i.title)+'</td>'+
+          '<td>'+fa(i.amount)+'</td><td>'+esc(i.dueDate)+'</td>'+
+          '<td>'+(i.paid?'<span class="badge green">پرداخت‌شده</span>':overdue?'<span class="badge red">سررسید گذشته</span>':'<span class="badge">در انتظار</span>')+'</td>'+
+          '<td>'+(i.paid?'':'<button class="alt" onclick="markInstallment(\''+i.id+'\')">پرداخت شد</button> ')+
+          '<button class="del" onclick="delInstallment(\''+i.id+'\')">✕</button></td></tr>';
+      }))+'</div></div>'+
+    '<div class="box"><h2>تاریخچه دریافت‌ها ('+fa(inc)+')</h2>'+
+    table(['رسید','تاریخ','دانش‌آموز','مبلغ','روش','پیگیری','عملیات'],
+      D.pays.slice().reverse().map(function(p){
+        return '<tr class="'+(p.void?'void':'')+'"><td>'+p.no+'</td><td>'+esc(p.date)+'</td>'+
+          '<td>'+esc(name(p.sid))+'</td><td>'+fa(p.amount)+'</td><td>'+p.method+'</td><td>'+esc(p.note)+'</td>'+
+          '<td>'+(p.void?'<span class="badge">باطل</span>':'<button class="ghost" onclick="receipt('+p.no+')">🖨 چاپ</button> <button class="del" onclick="voidPay('+p.no+')">ابطال</button>')+'</td></tr>';
+      }))+'</div>';
+};
+
+views.att=function(){
+  var date=D.attDate||today();
+  var recs={};D.attendance.filter(function(a){return a.date===date}).forEach(function(a){recs[a.sid]=a.status});
+  var sts=D.students.filter(function(s){return grade===''||s.grade==grade});
+  return '<div class="box"><h2>ثبت حضور و غیاب روزانه</h2><div class="row">'+
+    '<select onchange="grade=this.value;render()">'+opts(grade,1)+'</select>'+
+    '<input value="'+esc(date)+'" onchange="D.attDate=this.value;render()" placeholder="تاریخ">'+
+    '<button onclick="D.attDate=today();render()">امروز</button>'+
+    '<button class="alt" onclick="markAll(\'present\')">همه حاضر</button>'+
+    '<button class="ghost" onclick="saveAttendance()">ذخیره</button></div>'+
+    '<div class="scroll" style="margin-top:12px"><table><thead><tr><th>دانش‌آموز</th><th>پایه</th><th>وضعیت</th></tr></thead><tbody>'+
+    sts.map(function(s){
+      return '<tr><td>'+esc(s.first+' '+s.last)+'</td><td>'+G[s.grade]+'</td><td>'+
+        '<select data-sid="'+s.id+'" class="attSel">'+
+        '<option value="present" '+(recs[s.id]==='present'?'selected':'')+'>حاضر</option>'+
+        '<option value="absent" '+(recs[s.id]==='absent'?'selected':'')+'>غایب</option>'+
+        '<option value="late" '+(recs[s.id]==='late'?'selected':'')+'>تأخیر</option>'+
+        '</select></td></tr>';
+    }).join('')+'</tbody></table></div></div>'+
+    '<div class="box"><h2>گزارش حضور و غیاب</h2>'+
+    table(['تاریخ','دانش‌آموز','وضعیت'],
+      D.attendance.slice().reverse().slice(0,200).map(function(a){
+        var s=getStudent(a.sid);if(!s)return '';
+        var lbl={present:'حاضر',absent:'غایب',late:'تأخیر'}[a.status]||a.status;
+        return '<tr><td>'+esc(a.date)+'</td><td>'+esc(s.first+' '+s.last)+'</td><td>'+lbl+'</td></tr>';
+      }))+'</div>';
+};
+
+views.grades=function(){
+  var term=D.currentTerm||D.terms[0].id;
+  return '<div class="box"><h2>ثبت نمره</h2><div class="row">'+
+    '<select id="grS">'+D.students.map(function(s){return '<option value="'+s.id+'">'+esc(s.first+' '+s.last)+'</option>'}).join('')+'</select>'+
+    '<select id="grT">'+D.terms.map(function(t){return '<option value="'+t.id+'" '+(t.id===term?'selected':'')+'>'+esc(t.name)+'</option>'}).join('')+'</select>'+
+    '<input id="grSub" placeholder="درس"><input id="grVal" placeholder="نمره (۰ تا ۲۰)" inputmode="decimal">'+
+    '<button onclick="addGrade()">ثبت</button></div></div>'+
+    '<div class="box"><h2>نمرات ثبت‌شده</h2>'+
+    table(['دانش‌آموز','نوبت','درس','نمره','عملیات'],
+      D.grades.slice().reverse().map(function(g){
+        var s=getStudent(g.sid);if(!s)return '';
+        var t=D.terms.filter(function(x){return x.id===g.term})[0];
+        return '<tr><td>'+esc(s.first+' '+s.last)+'</td><td>'+esc(t?t.name:'')+'</td><td>'+esc(g.subject)+'</td>'+
+          '<td class="'+(g.value<10?'neg':'')+'">'+faNum(g.value)+'</td>'+
+          '<td><button class="del" onclick="delGrade(\''+g.id+'\')">✕</button></td></tr>';
+      }))+'</div>'+
+    '<div class="box"><h2>کارنامه</h2><div class="row">'+
+    '<select id="repS">'+D.students.map(function(s){return '<option value="'+s.id+'">'+esc(s.first+' '+s.last)+'</option>'}).join('')+'</select>'+
+    '<select id="repT">'+D.terms.map(function(t){return '<option value="'+t.id+'">'+esc(t.name)+'</option>'}).join('')+'</select>'+
+    '<button onclick="showReport()">نمایش</button></div>'+
+    '<div id="reportOut" style="margin-top:12px"></div></div>';
+};
+
+views.report=function(){
+  var month={};
+  function add(d,k,v){var m=monthKey(d);if(!month[m])month[m]={i:0,o:0};month[m][k]+=v}
+  D.pays.filter(function(p){return !p.void}).forEach(function(p){add(p.date,'i',p.amount)});
+  D.costs.forEach(function(c){add(c.date,'o',c.amount)});
+  return '<div class="box"><div class="row">'+
+    '<button onclick="exportAll()">دانلود گزارش کامل اکسل</button>'+
+    '<button class="alt" onclick="printDebtors()">چاپ لیست بدهکاران</button></div></div>'+
+    '<div class="box"><h2>عملکرد ماهانه</h2>'+
+    table(['ماه','درآمد','هزینه','تراز'],
+      Object.keys(month).sort().reverse().map(function(m){
+        return '<tr><td>'+esc(m)+'</td><td>'+fa(month[m].i)+'</td><td>'+fa(month[m].o)+'</td>'+
+          '<td class="'+(month[m].i<month[m].o?'neg':'pos')+'">'+fa(month[m].i-month[m].o)+'</td></tr>';
+      }))+'</div>'+
+    '<div class="box"><h2>وضعیت پایه‌ها</h2>'+
+    table(['پایه','تعداد','کل شهریه','وصول‌شده','مانده'],
+      G.map(function(g,i){
+        var a=D.students.filter(function(s){return s.grade==i});
+        return '<tr><td>'+g+'</td><td>'+faNum(a.length)+'</td><td>'+fa(sum(a.map(due)))+'</td>'+
+          '<td>'+fa(sum(a.map(function(s){return paid(s.id)})))+'</td>'+
+          '<td>'+fa(sum(a.map(function(s){return Math.max(0,debt(s))})))+'</td></tr>';
+      }))+'</div>'+
+    '<div class="box"><h2>بدهکاران</h2>'+
+    table(['نام','پایه','تلفن ولی','بدهی'],
+      D.students.filter(function(s){return debt(s)>0}).sort(function(a,b){return debt(b)-debt(a)}).map(function(s){
+        return '<tr><td>'+esc(s.first+' '+s.last)+'</td><td>'+G[s.grade]+'</td><td>'+esc(s.phone)+'</td><td class="neg">'+fa(debt(s))+'</td></tr>';
+      }))+'</div>'+
+    '<div class="box"><h2>هزینه‌ها</h2><div class="row">'+
+    '<select id="ck"><option>حقوق</option><option>اجاره</option><option>قبوض</option><option>تجهیزات</option><option>تعمیرات</option><option>سایر</option></select>'+
+    '<input id="ct" placeholder="شرح"><input id="ca" placeholder="مبلغ (تومان)" inputmode="numeric">'+
+    '<input id="cd" value="'+today()+'" placeholder="تاریخ">'+
+    '<button onclick="addCost()">ثبت هزینه</button></div><div style="margin-top:12px">'+
+    table(['تاریخ','دسته','شرح','مبلغ','عملیات'],
+      D.costs.slice().reverse().map(function(c){
+        return '<tr><td>'+esc(c.date)+'</td><td>'+c.kind+'</td><td>'+esc(c.text)+'</td><td>'+fa(c.amount)+'</td>'+
+          '<td><button class="del" onclick="delC(\''+c.id+'\')">✕</button></td></tr>';
+      }))+'</div></div>';
+};
+
+views.set=function(){
+  return '<div class="box"><h2>شهریه سالانه هر پایه (تومان)</h2><div class="stats">'+
+    G.map(function(g,i){
+      return '<label style="display:block;font-size:.85rem">'+g+
+        '<input style="width:100%;margin-top:4px" value="'+(D.fees[i]||0)+'" inputmode="numeric" onchange="D.fees['+i+']=num(this.value);save()"></label>';
+    }).join('')+'</div></div>'+
+    '<div class="box"><h2>تنظیمات مدرسه</h2><div class="row">'+
+    '<label>نام مدرسه: <input value="'+esc(D.settings.school)+'" onchange="D.settings.school=this.value;save()"></label>'+
+    '<label>سال تحصیلی: <input value="'+esc(D.settings.year)+'" onchange="D.settings.year=this.value;save()"></label>'+
+    '</div></div>'+
+    '<div class="box"><h2>نوبت‌های تحصیلی</h2><div class="row">'+
+    '<input id="termName" placeholder="نام نوبت (مثلاً نوبت سوم)">'+
+    '<button onclick="addTerm()">افزودن نوبت</button></div>'+
+    '<div style="margin-top:10px">'+D.terms.map(function(t){
+      return '<span class="badge" style="margin:3px">'+esc(t.name)+
+        ' <button class="del" style="padding:2px 6px;font-size:.7rem" onclick="delTerm(\''+t.id+'\')">✕</button></span>';
+    }).join('')+'</div></div>'+
+    '<div class="box"><h2>پشتیبان‌گیری</h2><div class="row">'+
+    '<button onclick="backup()">دانلود پشتیبان (JSON)</button>'+
+    '<label class="ghost" style="padding:8px 14px;border-radius:10px;cursor:pointer">بازیابی: '+
+    '<input type="file" accept=".json" onchange="restore(this)" style="border:0;padding:0"></label>'+
+    '<button class="del" onclick="resetAll()">پاک کردن همه داده‌ها</button></div></div>';
+};
+
+function addStudentRecord(g,f,l,c,ph,ds){
+  f=String(f||'').trim();l=String(l||'').trim();c=en(c).trim();
   if(!f||!l)return false;
-  if(D.students.some(s=>c?s.code===c:s.first===f&&s.last===l&&s.grade===g))return false;
+  for(var i=0;i<D.students.length;i++){
+    var s=D.students[i];
+    if(c?s.code===c:(s.first===f&&s.last===l&&s.grade===g))return false;
+  }
   D.students.push({id:uid(),grade:g,first:f,last:l,code:c,phone:en(ph),discount:num(ds)});
   return true;
 }
 function addOne(){
-  const ok=student(+$('g').value,$('f').value,$('l').value,$('c').value,$('ph').value,$('ds').value);
-  if(ok){save();toast('دانش‌آموز ثبت شد.')}
-  else toast('نام و نام خانوادگی لازم است یا تکراری است.','err');
+  var ok=addStudentRecord(+$('g').value,$('f').value,$('l').value,$('c').value,$('ph').value,$('ds').value);
+  if(ok){save();toast('دانش‌آموز ثبت شد.')}else toast('نام و نام خانوادگی لازم است یا تکراری است.','err');
 }
 async function importX(el){
   if(!el.files[0])return;
   try{
-    const g=+$('ig').value;
-    const wb=XLSX.read(await el.files[0].arrayBuffer());
-    const rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:'',raw:false});
-    let n=0;
-    rows.forEach(r=>{
-      const f=r['نام']||r['first']||r['First'];
-      const l=r['نام خانوادگی']||r['last']||r['Last'];
-      const c=r['کد ملی']||r['code']||'';
-      const ph=r['تلفن ولی']||r['phone']||'';
-      const ds=r['تخفیف']||r['discount']||0;
-      if(student(g,f,l,c,ph,ds))n++;
+    var g=+$('ig').value;
+    var wb=XLSX.read(await el.files[0].arrayBuffer());
+    var rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:'',raw:false});
+    var n=0;
+    rows.forEach(function(r){
+      var f=r['نام']||r['first']||r['First'];
+      var l=r['نام خانوادگی']||r['last']||r['Last'];
+      var c=r['کد ملی']||r['code']||'';
+      var ph=r['تلفن ولی']||r['phone']||'';
+      var ds=r['تخفیف']||r['discount']||0;
+      if(addStudentRecord(g,f,l,c,ph,ds))n++;
     });
     grade=String(g);save();
-    toast(`${n} دانش‌آموز اضافه شد؛ ${rows.length-n} ردیف تکراری یا ناقص.`);
+    toast(n+' دانش‌آموز اضافه شد؛ '+(rows.length-n)+' ردیف تکراری یا ناقص.');
   }catch(e){toast('فایل خوانده نشد.','err')}
   el.value='';
 }
 function xl(file,sheets){
-  const wb=XLSX.utils.book_new();
-  for(const[n,r]of Object.entries(sheets))XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(r),n);
+  var wb=XLSX.utils.book_new();
+  for(var n in sheets)XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(sheets[n]),n);
   XLSX.writeFile(wb,file);
 }
-const sRows=a=>[['نام','نام خانوادگی','پایه','کد ملی','تلفن ولی','تخفیف','شهریه','پرداختی','مانده'],
-  ...a.map(s=>[s.first,s.last,G[s.grade],s.code,s.phone,s.discount,due(s),paid(s.id),debt(s)])];
+function sRows(a){
+  return [['نام','نام خانوادگی','پایه','کد ملی','تلفن ولی','تخفیف','شهریه','پرداختی','مانده']].concat(a.map(function(s){
+    return [s.first,s.last,G[s.grade],s.code,s.phone,s.discount,due(s),paid(s.id),debt(s)];
+  }));
+}
 function sample(){xl('namune.xlsx',{'لیست':[['نام','نام خانوادگی','کد ملی','تلفن ولی','تخفیف'],['علی','رضایی','0012345678','09120000000',0]]})}
 function exportList(){xl('students.xlsx',{'دانش‌آموزان':sRows(list())})}
 function exportAll(){
   xl('soroush-report.xlsx',{
     'دانش‌آموزان':sRows(D.students),
-    'دریافت‌ها':[['رسید','تاریخ','دانش‌آموز','مبلغ','روش','پیگیری','وضعیت'],
-      ...D.pays.map(p=>[p.no,p.date,name(p.sid),p.amount,p.method,p.note,p.void?'باطل':'معتبر'])],
-    'هزینه‌ها':[['تاریخ','دسته','شرح','مبلغ'],...D.costs.map(c=>[c.date,c.kind,c.text,c.amount])],
-    'اقساط':[['دانش‌آموز','عنوان','مبلغ','سررسید','پرداخت‌شده'],
-      ...D.installments.map(i=>[name(i.sid),i.title,i.amount,i.dueDate,i.paid?'بله':'خیر'])],
-    'حضور و غیاب':[['تاریخ','دانش‌آموز','وضعیت'],...D.attendance.map(a=>[a.date,name(a.sid),a.status])],
-    'نمرات':[['دانش‌آموز','نوبت','درس','نمره'],...D.grades.map(g=>{const t=D.terms.find(x=>x.id===g.term);return[name(g.sid),t?t.name:'',g.subject,g.value]})]
+    'دریافت‌ها':[['رسید','تاریخ','دانش‌آموز','مبلغ','روش','پیگیری','وضعیت']].concat(D.pays.map(function(p){
+      return [p.no,p.date,name(p.sid),p.amount,p.method,p.note,p.void?'باطل':'معتبر'];
+    })),
+    'هزینه‌ها':[['تاریخ','دسته','شرح','مبلغ']].concat(D.costs.map(function(c){return [c.date,c.kind,c.text,c.amount]})),
+    'اقساط':[['دانش‌آموز','عنوان','مبلغ','سررسید','پرداخت‌شده']].concat(D.installments.map(function(i){
+      return [name(i.sid),i.title,i.amount,i.dueDate,i.paid?'بله':'خیر'];
+    })),
+    'حضور و غیاب':[['تاریخ','دانش‌آموز','وضعیت']].concat(D.attendance.map(function(a){return [a.date,name(a.sid),a.status]})),
+    'نمرات':[['دانش‌آموز','نوبت','درس','نمره']].concat(D.grades.map(function(g){
+      var t=D.terms.filter(function(x){return x.id===g.term})[0];
+      return [name(g.sid),t?t.name:'',g.subject,g.value];
+    }))
   });
 }
 function disc(id){
-  const s=getStudent(id);if(!s)return;
-  const v=prompt('مبلغ تخفیف (تومان):',s.discount);
+  var s=getStudent(id);if(!s)return;
+  var v=prompt('مبلغ تخفیف (تومان):',s.discount);
   if(v!==null){s.discount=num(v);save();toast('تخفیف اعمال شد.')}
 }
 function delS(id){
-  if(D.pays.some(p=>p.sid===id))return toast('این دانش‌آموز سابقه مالی دارد.','err');
+  if(D.pays.some(function(p){return p.sid===id}))return toast('این دانش‌آموز سابقه مالی دارد.','err');
   if(!confirm('حذف شود؟'))return;
-  D.students=D.students.filter(s=>s.id!==id);
-  D.installments=D.installments.filter(i=>i.sid!==id);
-  D.attendance=D.attendance.filter(a=>a.sid!==id);
-  D.grades=D.grades.filter(g=>g.sid!==id);
+  D.students=D.students.filter(function(s){return s.id!==id});
+  D.installments=D.installments.filter(function(i){return i.sid!==id});
+  D.attendance=D.attendance.filter(function(a){return a.sid!==id});
+  D.grades=D.grades.filter(function(g){return g.sid!==id});
   save();toast('حذف شد.');
 }
 function openStudent(id){
-  const s=getStudent(id);if(!s)return;
-  const pays=D.pays.filter(p=>p.sid===id).slice().reverse();
-  const insts=D.installments.filter(i=>i.sid===id);
-  openModal(`
-    <h3>${esc(s.first+' '+s.last)} <span class="badge">${G[s.grade]}</span></h3>
-    <div class="row" style="margin-bottom:10px;font-size:.88rem;color:var(--mute)">
-      <span>کد ملی: ${esc(s.code||'—')}</span><span>تلفن: ${esc(s.phone||'—')}</span>
-    </div>
-    <div class="stats" style="margin-bottom:12px">
-      <div class="stat"><span>شهریه</span><b>${fa(due(s))}</b></div>
-      <div class="stat"><span>پرداختی</span><b>${fa(paid(s.id))}</b></div>
-      <div class="stat"><span>مانده</span><b class="${debt(s)>0?'neg':'pos'}">${fa(debt(s))}</b></div>
-    </div>
-    <h4 style="margin:10px 0 6px">اقساط</h4>
-    ${insts.length?table(['عنوان','مبلغ','سررسید','وضعیت'],
-      insts.map(i=>`<tr class="${i.paid?'void':''}"><td>${esc(i.title)}</td><td>${fa(i.amount)}</td>
-        <td>${esc(i.dueDate)}</td><td>${i.paid?'پرداخت‌شده':'در انتظار'}</td></tr>`)):'<div class="empty">قسطی ثبت نشده</div>'}
-    <h4 style="margin:10px 0 6px">تاریخچه پرداخت</h4>
-    ${pays.length?table(['رسید','تاریخ','مبلغ','روش'],
-      pays.map(p=>`<tr class="${p.void?'void':''}"><td>${p.no}</td><td>${esc(p.date)}</td>
-        <td>${fa(p.amount)}</td><td>${p.method}</td></tr>`)):'<div class="empty">پرداختی ثبت نشده</div>'}
-    <div class="row" style="margin-top:14px">
-      <button onclick="disc('${s.id}');closeModal();render()">تغییر تخفیف</button>
-      <button class="ghost" onclick="closeModal()">بستن</button>
-    </div>`);
+  var s=getStudent(id);if(!s)return;
+  var pays=D.pays.filter(function(p){return p.sid===id}).slice().reverse();
+  var insts=D.installments.filter(function(i){return i.sid===id});
+  openModal('<h3>'+esc(s.first+' '+s.last)+' <span class="badge">'+G[s.grade]+'</span></h3>'+
+    '<div style="margin-bottom:10px;font-size:.88rem;color:var(--mute)">کد ملی: '+esc(s.code||'—')+' — تلفن: '+esc(s.phone||'—')+'</div>'+
+    '<div class="stats" style="margin-bottom:12px">'+
+    '<div class="stat"><span>شهریه</span><b>'+fa(due(s))+'</b></div>'+
+    '<div class="stat"><span>پرداختی</span><b>'+fa(paid(s.id))+'</b></div>'+
+    '<div class="stat"><span>مانده</span><b class="'+(debt(s)>0?'neg':'pos')+'">'+fa(debt(s))+'</b></div></div>'+
+    '<h4>اقساط</h4>'+(insts.length?table(['عنوان','مبلغ','سررسید','وضعیت'],insts.map(function(i){
+      return '<tr class="'+(i.paid?'void':'')+'"><td>'+esc(i.title)+'</td><td>'+fa(i.amount)+'</td><td>'+esc(i.dueDate)+'</td><td>'+(i.paid?'پرداخت‌شده':'در انتظار')+'</td></tr>';
+    })):'<div class="empty">قسطی ثبت نشده</div>')+
+    '<h4>تاریخچه پرداخت</h4>'+(pays.length?table(['رسید','تاریخ','مبلغ','روش'],pays.map(function(p){
+      return '<tr class="'+(p.void?'void':'')+'"><td>'+p.no+'</td><td>'+esc(p.date)+'</td><td>'+fa(p.amount)+'</td><td>'+p.method+'</td></tr>';
+    })):'<div class="empty">پرداختی ثبت نشده</div>')+
+    '<div class="row" style="margin-top:14px"><button onclick="disc(\''+s.id+'\');closeModal();render()">تغییر تخفیف</button>'+
+    '<button class="ghost" onclick="closeModal()">بستن</button></div>');
 }
 function addPay(){
-  const a=num($('pa').value),sid=$('ps').value;
+  var a=num($('pa').value),sid=$('ps').value;
   if(!sid||!a)return toast('دانش‌آموز و مبلغ را وارد کنید.','err');
-  const s=getStudent(sid);if(!s)return toast('دانش‌آموز یافت نشد.','err');
+  var s=getStudent(sid);if(!s)return toast('دانش‌آموز یافت نشد.','err');
   if(a>debt(s)&&!confirm('مبلغ از مانده بدهی بیشتر است. ثبت شود؟'))return;
-  D.pays.push({no:++D.seq,sid,amount:a,method:$('pm').value,note:$('pn').value,date:$('pd').value||today()});
+  D.pays.push({no:++D.seq,sid:sid,amount:a,method:$('pm').value,note:$('pn').value,date:$('pd').value||today()});
   save();toast('دریافت ثبت شد.');
 }
 function voidPay(no){
   if(!confirm('این رسید باطل شود؟'))return;
-  const p=D.pays.find(x=>x.no===no);if(!p)return;
+  var p=D.pays.filter(function(x){return x.no===no})[0];if(!p)return;
   p.void=true;save();toast('رسید باطل شد.');
 }
 function receipt(no){
-  const p=D.pays.find(x=>x.no===no);if(!p)return;
-  const s=getStudent(p.sid);if(!s)return;
-  $('receipt').innerHTML=`
-    <h2>${esc(D.settings.school)}</h2>
-    <p style="text-align:center">رسید دریافت شهریه</p>
-    <table>
-      <tr><th>شماره رسید</th><td>${p.no}</td><th>تاریخ</th><td>${esc(p.date)}</td></tr>
-      <tr><th>دانش‌آموز</th><td>${esc(s.first+' '+s.last)}</td><th>پایه</th><td>${G[s.grade]}</td></tr>
-      <tr><th>مبلغ</th><td colspan="3">${fa(p.amount)}</td></tr>
-      <tr><th>روش</th><td>${esc(p.method)}</td><th>پیگیری</th><td>${esc(p.note||'—')}</td></tr>
-      <tr><th>مانده فعلی</th><td colspan="3">${fa(debt(s))}</td></tr>
-    </table>
-    <p style="margin-top:30px">مهر و امضا: ................................</p>`;
-  setTimeout(()=>window.print(),50);
+  var p=D.pays.filter(function(x){return x.no===no})[0];if(!p)return;
+  var s=getStudent(p.sid);if(!s)return;
+  $('receipt').innerHTML='<h2>'+esc(D.settings.school)+'</h2>'+
+    '<p style="text-align:center">رسید دریافت شهریه</p><table>'+
+    '<tr><th>شماره رسید</th><td>'+p.no+'</td><th>تاریخ</th><td>'+esc(p.date)+'</td></tr>'+
+    '<tr><th>دانش‌آموز</th><td>'+esc(s.first+' '+s.last)+'</td><th>پایه</th><td>'+G[s.grade]+'</td></tr>'+
+    '<tr><th>مبلغ</th><td colspan="3">'+fa(p.amount)+'</td></tr>'+
+    '<tr><th>روش</th><td>'+esc(p.method)+'</td><th>پیگیری</th><td>'+esc(p.note||'—')+'</td></tr>'+
+    '<tr><th>مانده فعلی</th><td colspan="3">'+fa(debt(s))+'</td></tr></table>'+
+    '<p style="margin-top:30px">مهر و امضا: ................................</p>';
+  setTimeout(function(){window.print()},50);
 }
 function addInstallment(){
-  const sid=$('is').value,t=$('it').value.trim(),a=num($('ia').value),d=$('idue').value;
+  var sid=$('is').value,t=$('it').value.trim(),a=num($('ia').value),d=$('idue').value;
   if(!sid||!t||!a)return toast('دانش‌آموز، عنوان و مبلغ لازم است.','err');
-  D.installments.push({id:uid(),sid,title:t,amount:a,dueDate:d||today(),paid:false});
+  D.installments.push({id:uid(),sid:sid,title:t,amount:a,dueDate:d||today(),paid:false});
   save();toast('قسط افزوده شد.');
 }
 function markInstallment(id){
-  const i=D.installments.find(x=>x.id===id);if(!i)return;
+  var i=D.installments.filter(function(x){return x.id===id})[0];if(!i)return;
   i.paid=true;
   D.pays.push({no:++D.seq,sid:i.sid,amount:i.amount,method:'قسط',note:i.title,date:today()});
   save();toast('قسط پرداخت‌شده ثبت شد.');
 }
 function delInstallment(id){
   if(!confirm('حذف شود؟'))return;
-  D.installments=D.installments.filter(x=>x.id!==id);save();
+  D.installments=D.installments.filter(function(x){return x.id!==id});save();
 }
 function addCost(){
-  const a=num($('ca').value);
+  var a=num($('ca').value);
   if(!a)return toast('مبلغ را وارد کنید.','err');
   D.costs.push({id:uid(),kind:$('ck').value,text:$('ct').value,amount:a,date:$('cd').value||today()});
   save();toast('هزینه ثبت شد.');
 }
 function delC(id){
   if(!confirm('هزینه حذف شود؟'))return;
-  D.costs=D.costs.filter(c=>c.id!==id);save();
+  D.costs=D.costs.filter(function(c){return c.id!==id});save();
 }
 function markAll(status){
-  D.students.filter(s=>grade===''||s.grade==grade).forEach(s=>{
-    const sel=document.querySelector(`.attSel[data-sid="${s.id}"]`);
+  D.students.filter(function(s){return grade===''||s.grade==grade}).forEach(function(s){
+    var sel=document.querySelector('.attSel[data-sid="'+s.id+'"]');
     if(sel)sel.value=status;
   });
   toast('همه حاضر شدند. برای ذخیره کلیک کن.');
 }
 function saveAttendance(){
-  const date=D.attDate||today();
-  const sels=[...document.querySelectorAll('.attSel')];
+  var date=D.attDate||today();
+  var sels=document.querySelectorAll('.attSel');
   if(!sels.length)return toast('دانش‌آموزی نیست.','err');
-  sels.forEach(sel=>{
-    const sid=sel.dataset.sid;
-    D.attendance=D.attendance.filter(a=>!(a.sid===sid&&a.date===date));
-    D.attendance.push({sid,date,status:sel.value});
+  sels.forEach(function(sel){
+    var sid=sel.dataset.sid;
+    D.attendance=D.attendance.filter(function(a){return !(a.sid===sid&&a.date===date)});
+    D.attendance.push({sid:sid,date:date,status:sel.value});
   });
   save();toast('حضور و غیاب ذخیره شد.');
 }
 function addGrade(){
-  const sid=$('grS').value,tid=$('grT').value,sub=$('grSub').value.trim(),v=+en($('grVal').value);
+  var sid=$('grS').value,tid=$('grT').value,sub=$('grSub').value.trim(),v=+en($('grVal').value);
   if(!sid||!sub||isNaN(v)||v<0||v>20)return toast('نام درس و نمره بین ۰ تا ۲۰ لازم است.','err');
-  D.grades.push({id:uid(),sid,term:tid,subject:sub,value:v});
+  D.grades.push({id:uid(),sid:sid,term:tid,subject:sub,value:v});
   save();toast('نمره ثبت شد.');
 }
 function delGrade(id){
   if(!confirm('نمره حذف شود؟'))return;
-  D.grades=D.grades.filter(g=>g.id!==id);save();
+  D.grades=D.grades.filter(function(g){return g.id!==id});save();
 }
 function showReport(){
-  const sid=$('repS').value,tid=$('repT').value;
-  const s=getStudent(sid);if(!s)return;
-  const gs=D.grades.filter(g=>g.sid===sid&&g.term===tid);
-  const avg=gs.length?sum(gs.map(g=>g.value))/gs.length:0;
-  const t=D.terms.find(x=>x.id===tid);
-  $('reportOut').innerHTML=`
-    <div class="box" style="margin:0">
-      <h3 style="margin:0 0 8px">کارنامه ${esc(s.first+' '+s.last)} — ${esc(t?t.name:'')}</h3>
-      ${table(['درس','نمره'],gs.map(g=>`<tr><td>${esc(g.subject)}</td>
-        <td class="${g.value<10?'neg':''}">${faNum(g.value)}</td></tr>`))}
-      <p style="margin-top:10px"><b>معدل: ${faNum(avg.toFixed(2))}</b></p>
-    </div>`;
+  var sid=$('repS').value,tid=$('repT').value;
+  var s=getStudent(sid);if(!s)return;
+  var gs=D.grades.filter(function(g){return g.sid===sid&&g.term===tid});
+  var avg=gs.length?sum(gs.map(function(g){return g.value}))/gs.length:0;
+  var t=D.terms.filter(function(x){return x.id===tid})[0];
+  $('reportOut').innerHTML='<div class="box" style="margin:0"><h3>کارنامه '+esc(s.first+' '+s.last)+' — '+esc(t?t.name:'')+'</h3>'+
+    table(['درس','نمره'],gs.map(function(g){
+      return '<tr><td>'+esc(g.subject)+'</td><td class="'+(g.value<10?'neg':'')+'">'+faNum(g.value)+'</td></tr>';
+    }))+'<p><b>معدل: '+faNum(avg.toFixed(2))+'</b></p></div>';
 }
 function addTerm(){
-  const n=$('termName').value.trim();if(!n)return toast('نام نوبت را وارد کنید.','err');
+  var n=$('termName').value.trim();if(!n)return toast('نام نوبت را وارد کنید.','err');
   D.terms.push({id:uid(),name:n});save();toast('نوبت افزوده شد.');
 }
 function delTerm(id){
   if(D.terms.length<=1)return toast('حداقل یک نوبت لازم است.','err');
-  if(D.grades.some(g=>g.term===id))return toast('این نوبت نمره دارد.','err');
-  D.terms=D.terms.filter(t=>t.id!==id);save();
+  if(D.grades.some(function(g){return g.term===id}))return toast('این نوبت نمره دارد.','err');
+  D.terms=D.terms.filter(function(t){return t.id!==id});save();
 }
 function printDebtors(){
-  const ds=D.students.filter(s=>debt(s)>0).sort((a,b)=>debt(b)-debt(a));
-  const total=sum(ds.map(debt));
-  $('receipt').innerHTML=`
-    <h2>لیست بدهکاران — ${esc(D.settings.school)}</h2>
-    <p>تاریخ چاپ: ${today()} — تعداد: ${faNum(ds.length)} — مجموع: ${fa(total)}</p>
-    <table>
-      <thead><tr><th>#</th><th>نام</th><th>پایه</th><th>تلفن ولی</th><th>بدهی</th></tr></thead>
-      <tbody>${ds.map((s,i)=>`<tr><td>${i+1}</td><td>${esc(s.first+' '+s.last)}</td>
-        <td>${G[s.grade]}</td><td>${esc(s.phone)}</td><td>${fa(debt(s))}</td></tr>`).join('')}</tbody>
-    </table>`;
-  setTimeout(()=>window.print(),50);
+  var ds=D.students.filter(function(s){return debt(s)>0}).sort(function(a,b){return debt(b)-debt(a)});
+  var total=sum(ds.map(debt));
+  $('receipt').innerHTML='<h2>لیست بدهکاران — '+esc(D.settings.school)+'</h2>'+
+    '<p>تاریخ چاپ: '+today()+' — تعداد: '+faNum(ds.length)+' — مجموع: '+fa(total)+'</p>'+
+    '<table><thead><tr><th>#</th><th>نام</th><th>پایه</th><th>تلفن ولی</th><th>بدهی</th></tr></thead><tbody>'+
+    ds.map(function(s,i){
+      return '<tr><td>'+(i+1)+'</td><td>'+esc(s.first+' '+s.last)+'</td><td>'+G[s.grade]+'</td><td>'+esc(s.phone)+'</td><td>'+fa(debt(s))+'</td></tr>';
+    }).join('')+'</tbody></table>';
+  setTimeout(function(){window.print()},50);
 }
 function backup(){
-  const a=document.createElement('a');
+  var a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([JSON.stringify(D,null,2)],{type:'application/json'}));
-  a.download=`soroush-backup-${Date.now()}.json`;a.click();
+  a.download='soroush-backup-'+Date.now()+'.json';a.click();
 }
 async function restore(el){
   if(!el.files[0])return;
   try{
-    const x=JSON.parse(await el.files[0].text());
+    var x=JSON.parse(await el.files[0].text());
     if(!Array.isArray(x.students)||!Array.isArray(x.pays)||!Array.isArray(x.costs)||!Array.isArray(x.fees))
       throw new Error('ساختار نامعتبر');
     if(!confirm('اطلاعات فعلی جایگزین شود؟'))return;
-    D=Object.assign(defaultDB(),x);
-    if(D.fees.length!==G.length)D.fees=G.map((_,i)=>D.fees[i]||0);
+    D=x;
+    if(D.fees.length!==G.length)D.fees=G.map(function(_,i){return D.fees[i]||0});
     save();toast('بازیابی شد.');
   }catch(e){toast('فایل پشتیبان معتبر نیست.','err')}
   el.value='';
@@ -730,9 +619,12 @@ async function restore(el){
 function resetAll(){
   if(!confirm('همه داده‌ها پاک شود؟ این عمل بازگشت‌پذیر نیست.'))return;
   if(!confirm('مطمئنی؟'))return;
-  D=defaultDB();save();toast('پاک شد.');
+  D={students:[],pays:[],costs:[],installments:[],attendance:[],grades:[],fees:G.map(function(){return 0}),seq:1000,settings:{school:'دبیرستان پسرانه سروش',year:'۱۴۰۴-۱۴۰۵'},terms:[{id:'t1',name:'نوبت اول'},{id:'t2',name:'نوبت دوم'}]};
+  save();toast('پاک شد.');
 }
-window.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+window.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal()});
+
+render();
 </script>
 </body>
 </html>
