@@ -608,28 +608,55 @@ async function importTeachers(el){
     var wb=XLSX.read(await el.files[0].arrayBuffer());
     var ws=wb.Sheets[wb.SheetNames[0]];
     var aoa=XLSX.utils.sheet_to_json(ws,{header:1,defval:'',raw:false});
-    var headRow=-1;
+
+    // پیدا کردن ردیف سرستون با جستجوی انعطاف‌پذیر
+    var headRow=-1, head=null, idx={};
     for(var i=0;i<aoa.length;i++){
       var row=aoa[i].map(function(x){return String(x||'').trim()});
-      if(row.indexOf('نام')>=0&&row.indexOf('نام خانوادگی')>=0){headRow=i;break}
+      // نرمال‌سازی: حذف فاصله‌های اضافه و ی/ک عربی
+      var norm=row.map(function(x){return x.replace(/\s+/g,' ').replace(/ي/g,'ی').replace(/ك/g,'ک').trim()});
+      var hasFirst=norm.indexOf('نام')>=0;
+      var hasLast=norm.indexOf('نام خانوادگی')>=0||norm.indexOf('نام‌خانوادگی')>=0||norm.indexOf('فامیلی')>=0;
+      if(hasFirst&&hasLast){headRow=i;head=norm;break}
     }
-    if(headRow<0)throw new Error('سرستون پیدا نشد');
-    var head=aoa[headRow].map(function(x){return String(x||'').trim()});
-    var idx={};
-    head.forEach(function(h,i){idx[h]=i});
-    var iFirst=idx['نام'],iLast=idx['نام خانوادگی'];
-    var iCode=idx['کد']!=null?idx['کد']:(idx['کد ملی']!=null?idx['کد ملی']:idx['کد پرسنلی']);
-    var iPhone=idx['تلفن']!=null?idx['تلفن']:(idx['تماس همراه']!=null?idx['تماس همراه']:idx['تلفن همراه']);
-    var iSub=idx['درس']!=null?idx['درس']:idx['درس تخصصی'];
-    var iDeg=idx['مدرک']!=null?idx['مدرک']:idx['مدرک تحصیلی'];
+    // اگه سرستون پیدا نشد، فرض کن ردیف اول داده‌هاست و ستون‌ها: نام، نام خانوادگی، کد، تلفن، درس، مدرک
+    if(headRow<0){
+      head=['نام','نام خانوادگی','کد','تلفن','درس','مدرک'];
+      headRow=-1;
+      idx={ 'نام':0, 'نام خانوادگی':1, 'کد':2, 'تلفن':3, 'درس':4, 'مدرک':5 };
+    }else{
+      head.forEach(function(h,i){idx[h]=i});
+    }
+
+    function pick(names){
+      for(var n=0;n<names.length;n++){
+        if(idx[names[n]]!=null)return idx[names[n]];
+      }
+      return -1;
+    }
+
+    var iFirst=pick(['نام','نام دبیر','first']);
+    var iLast=pick(['نام خانوادگی','نام‌خانوادگی','فامیلی','last']);
+    var iCode=pick(['کد','کد ملی','کد پرسنلی','کد شناسایی','code']);
+    var iPhone=pick(['تلفن','تماس همراه','تلفن همراه','تلفن ولی','موبایل','phone']);
+    var iSub=pick(['درس','درس تخصصی','رشته','ماده','subject']);
+    var iDeg=pick(['مدرک','مدرک تحصیلی','تحصیلات','degree']);
+
+    if(iFirst<0||iLast<0)throw new Error('ستون نام یا نام خانوادگی پیدا نشد');
+
     var n=0,skip=0;
     for(var r=headRow+1;r<aoa.length;r++){
       var row=aoa[r];
+      if(!row)continue;
       var f=row[iFirst],l=row[iLast];
       if(!String(f||'').trim()&&!String(l||'').trim()){skip++;continue}
-      var c=iCode!=null?row[iCode]:'',ph=iPhone!=null?row[iPhone]:'',sub=iSub!=null?row[iSub]:'',deg=iDeg!=null?row[iDeg]:'';
+      var c=iCode>=0?row[iCode]:'';
+      var ph=iPhone>=0?row[iPhone]:'';
+      var sub=iSub>=0?row[iSub]:'';
+      var deg=iDeg>=0?row[iDeg]:'';
       if(addTeacherRecord(f,l,c,ph,sub,deg))n++;else skip++;
     }
+    if(n===0)throw new Error('هیچ دبیری اضافه نشد (ستون‌ها را بررسی کن)');
     save();
     toast(n+' دبیر اضافه شد؛ '+skip+' ردیف خالی/تکراری/ناقص.');
   }catch(e){toast('فایل خوانده نشد: '+e.message,'err')}
