@@ -94,7 +94,7 @@ main{padding:12px 10px 60px}
 var G=['پیش‌دبستانی','اول','دوم','سوم','چهارم','پنجم','ششم','هفتم','هشتم','نهم'];
 var KEY='soroush-v2';
 var SEED_KEY='soroush-seed-v2';
-var D={students:[],pays:[],costs:[],installments:[],attendance:[],grades:[],fees:G.map(function(){return 0}),seq:1000,settings:{school:'دبیرستان پسرانه سروش',year:'۱۴۰۴-۱۴۰۵'},terms:[{id:'t1',name:'نوبت اول'},{id:'t2',name:'نوبت دوم'}]};
+var D={students:[],teachers:[],pays:[],costs:[],installments:[],attendance:[],grades:[],fees:G.map(function(){return 0}),seq:1000,settings:{school:'دبیرستان پسرانه سروش',year:'۱۴۰۴-۱۴۰۵'},terms:[{id:'t1',name:'نوبت اول'},{id:'t2',name:'نوبت دوم'}]};
 var tab='home',grade='',q='',sortBy='name',sortDir=1,filterDebt='';
 
 /* داده‌های اولیه از ۹ اکسل: [پایه, نام, نام خانوادگی, کد] */
@@ -319,7 +319,7 @@ function save(){
   render();
 }
 
-var tabs={home:'خانه',students:'دانش‌آموزان',pay:'مالی',att:'حضور و غیاب',grades:'نمرات',report:'گزارش‌ها',set:'تنظیمات'};
+var tabs={home:'خانه',students:'دانش‌آموزان',teachers:'دبیران',pay:'مالی',att:'حضور و غیاب',grades:'نمرات',report:'گزارش‌ها',set:'تنظیمات'};
 
 function render(){
   var n='';
@@ -358,6 +358,31 @@ function list(){
 }
 
 var views={};
+  views.teachers=function(){
+  return '<div class="box"><h2>افزودن دبیر</h2><div class="row">'+
+    '<input id="tf" placeholder="نام"><input id="tl" placeholder="نام خانوادگی">'+
+    '<input id="tc" placeholder="کد ملی/پرسنلی">'+
+    '<input id="tph" placeholder="تلفن">'+
+    '<input id="tsub" placeholder="درس تخصصی">'+
+    '<input id="tdeg" placeholder="مدرک تحصیلی">'+
+    '<button onclick="addOneTeacher()">ثبت</button></div></div>'+
+    '<div class="box"><h2>ورود گروهی از اکسل</h2><div class="row">'+
+    '<input type="file" id="tfile" accept=".xlsx,.xls,.csv" onchange="importTeachers(this)">'+
+    '<button class="alt" onclick="sampleTeachers()">دانلود نمونه</button></div></div>'+
+    '<div class="box"><h2>لیست دبیران ('+faNum(D.teachers.length)+' نفر)</h2>'+
+    '<div class="row" style="margin-bottom:10px">'+
+    '<input value="'+esc(q)+'" placeholder="جستجو..." onchange="q=this.value;render()">'+
+    '<button onclick="exportTeachers()">خروجی اکسل</button></div>'+
+    table(['نام','کد','تلفن','درس','مدرک','عملیات'],
+      D.teachers.filter(function(t){
+        return (t.first+' '+t.last+' '+t.code+' '+t.phone+' '+t.subject).indexOf(q)>=0;
+      }).map(function(t){
+        return '<tr><td>'+esc(t.first+' '+t.last)+'</td><td>'+esc(t.code)+'</td>'+
+          '<td>'+esc(t.phone)+'</td><td>'+esc(t.subject)+'</td><td>'+esc(t.degree)+'</td>'+
+          '<td><button class="ghost" onclick="openTeacher(\''+t.id+'\')">📋</button> '+
+          '<button class="del" onclick="delTeacher(\''+t.id+'\')">✕</button></td></tr>';
+      }))+'</div>';
+};
 
 views.home=function(){
   var inc=sum(D.pays.filter(function(p){return !p.void}).map(function(p){return p.amount}));
@@ -563,7 +588,80 @@ views.set=function(){
     '<input type="file" accept=".json" onchange="restore(this)" style="border:0;padding:0"></label>'+
     '<button class="del" onclick="resetAll()">پاک کردن همه داده‌ها</button></div></div>';
 };
-
+function addTeacherRecord(f,l,c,ph,sub,deg){
+  f=String(f||'').trim();l=String(l||'').trim();c=en(c).trim();
+  if(!f||!l)return false;
+  for(var i=0;i<D.teachers.length;i++){
+    var t=D.teachers[i];
+    if(c?t.code===c:(t.first===f&&t.last===l))return false;
+  }
+  D.teachers.push({id:uid(),first:f,last:l,code:c,phone:en(ph),subject:String(sub||'').trim(),degree:String(deg||'').trim()});
+  return true;
+}
+function addOneTeacher(){
+  var ok=addTeacherRecord($('tf').value,$('tl').value,$('tc').value,$('tph').value,$('tsub').value,$('tdeg').value);
+  if(ok){save();toast('دبیر ثبت شد.')}else toast('نام و نام خانوادگی لازم است یا تکراری است.','err');
+}
+async function importTeachers(el){
+  if(!el.files[0])return;
+  try{
+    var wb=XLSX.read(await el.files[0].arrayBuffer());
+    var ws=wb.Sheets[wb.SheetNames[0]];
+    var aoa=XLSX.utils.sheet_to_json(ws,{header:1,defval:'',raw:false});
+    var headRow=-1;
+    for(var i=0;i<aoa.length;i++){
+      var row=aoa[i].map(function(x){return String(x||'').trim()});
+      if(row.indexOf('نام')>=0&&row.indexOf('نام خانوادگی')>=0){headRow=i;break}
+    }
+    if(headRow<0)throw new Error('سرستون پیدا نشد');
+    var head=aoa[headRow].map(function(x){return String(x||'').trim()});
+    var idx={};
+    head.forEach(function(h,i){idx[h]=i});
+    var iFirst=idx['نام'],iLast=idx['نام خانوادگی'];
+    var iCode=idx['کد']!=null?idx['کد']:(idx['کد ملی']!=null?idx['کد ملی']:idx['کد پرسنلی']);
+    var iPhone=idx['تلفن']!=null?idx['تلفن']:(idx['تماس همراه']!=null?idx['تماس همراه']:idx['تلفن همراه']);
+    var iSub=idx['درس']!=null?idx['درس']:idx['درس تخصصی'];
+    var iDeg=idx['مدرک']!=null?idx['مدرک']:idx['مدرک تحصیلی'];
+    var n=0,skip=0;
+    for(var r=headRow+1;r<aoa.length;r++){
+      var row=aoa[r];
+      var f=row[iFirst],l=row[iLast];
+      if(!String(f||'').trim()&&!String(l||'').trim()){skip++;continue}
+      var c=iCode!=null?row[iCode]:'',ph=iPhone!=null?row[iPhone]:'',sub=iSub!=null?row[iSub]:'',deg=iDeg!=null?row[iDeg]:'';
+      if(addTeacherRecord(f,l,c,ph,sub,deg))n++;else skip++;
+    }
+    save();
+    toast(n+' دبیر اضافه شد؛ '+skip+' ردیف خالی/تکراری/ناقص.');
+  }catch(e){toast('فایل خوانده نشد: '+e.message,'err')}
+  el.value='';
+}
+function tRows(a){
+  return [['نام','نام خانوادگی','کد','تلفن','درس','مدرک']].concat(a.map(function(t){
+    return [t.first,t.last,t.code,t.phone,t.subject,t.degree];
+  }));
+}
+function sampleTeachers(){xl('namune-teachers.xlsx',{'دبیران':[
+  ['نام','نام خانوادگی','کد','تلفن','درس','مدرک'],
+  ['محمد','رضایی','1001','09120000000','ریاضی','کارشناسی ارشد']
+]})}
+function exportTeachers(){xl('teachers.xlsx',{'دبیران':tRows(D.teachers)})}
+function delTeacher(id){
+  if(!confirm('حذف شود؟'))return;
+  D.teachers=D.teachers.filter(function(t){return t.id!==id});
+  save();toast('حذف شد.');
+}
+function openTeacher(id){
+  var t=null;
+  for(var i=0;i<D.teachers.length;i++)if(D.teachers[i].id===id)t=D.teachers[i];
+  if(!t)return;
+  openModal('<h3>'+esc(t.first+' '+t.last)+'</h3>'+
+    '<div style="font-size:.9rem;color:var(--mute);line-height:2">'+
+    'کد: '+esc(t.code||'—')+'<br>'+
+    'تلفن: '+esc(t.phone||'—')+'<br>'+
+    'درس: '+esc(t.subject||'—')+'<br>'+
+    'مدرک: '+esc(t.degree||'—')+'</div>'+
+    '<div class="row" style="margin-top:14px"><button class="ghost" onclick="closeModal()">بستن</button></div>');
+}
 function addStudentRecord(g,f,l,c,ph,ds){
   f=String(f||'').trim();l=String(l||'').trim();c=en(c).trim();
   if(!f||!l)return false;
@@ -627,6 +725,7 @@ function exportList(){xl('students.xlsx',{'دانش‌آموزان':sRows(list()
 function exportAll(){
   xl('soroush-report.xlsx',{
     'دانش‌آموزان':sRows(D.students),
+    'دبیران':tRows(D.teachers),
     'دریافت‌ها':[['رسید','تاریخ','دانش‌آموز','مبلغ','روش','پیگیری','وضعیت']].concat(D.pays.map(function(p){
       return [p.no,p.date,name(p.sid),p.amount,p.method,p.note,p.void?'باطل':'معتبر'];
     })),
@@ -795,6 +894,8 @@ async function restore(el){
   try{
     var x=JSON.parse(await el.files[0].text());
     if(!Array.isArray(x.students)||!Array.isArray(x.pays)||!Array.isArray(x.costs)||!Array.isArray(x.fees))
+  throw new Error('ساختار نامعتبر');
+if(!Array.isArray(x.teachers))x.teachers=[];
       throw new Error('ساختار نامعتبر');
     if(!confirm('اطلاعات فعلی جایگزین شود؟'))return;
     D=x;
@@ -806,7 +907,7 @@ async function restore(el){
 function resetAll(){
   if(!confirm('همه داده‌ها پاک شود؟ این عمل بازگشت‌پذیر نیست.'))return;
   if(!confirm('مطمئنی؟'))return;
-  D={students:[],pays:[],costs:[],installments:[],attendance:[],grades:[],fees:G.map(function(){return 0}),seq:1000,settings:{school:'دبیرستان پسرانه سروش',year:'۱۴۰۴-۱۴۰۵'},terms:[{id:'t1',name:'نوبت اول'},{id:'t2',name:'نوبت دوم'}]};
+  D={students:[],teachers:[],pays:[],costs:[],installments:[],attendance:[],grades:[],fees:G.map(function(){return 0}),seq:1000,settings:{school:'دبیرستان پسرانه سروش',year:'۱۴۰۴-۱۴۰۵'},terms:[{id:'t1',name:'نوبت اول'},{id:'t2',name:'نوبت دوم'}]};
   save();toast('پاک شد.');
 }
 window.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal()});
