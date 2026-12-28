@@ -379,8 +379,9 @@ var views={};
       }).map(function(t){
         return '<tr><td>'+esc(t.first+' '+t.last)+'</td><td>'+esc(t.code)+'</td>'+
           '<td>'+esc(t.phone)+'</td><td>'+esc(t.subject)+'</td><td>'+esc(t.degree)+'</td>'+
-          '<td><button class="ghost" onclick="openTeacher(\''+t.id+'\')">📋</button> '+
-          '<button class="del" onclick="delTeacher(\''+t.id+'\')">✕</button></td></tr>';
+         '<td><button class="ghost" onclick="openTeacher(\''+t.id+'\')">📋</button> '+
+'<button class="ghost" onclick="editTeacher(\''+t.id+'\')">✏️ ویرایش</button> '+
+'<button class="del" onclick="delTeacher(\''+t.id+'\')">✕</button></td></tr>';
       }))+'</div>';
 };
 
@@ -435,9 +436,10 @@ views.students=function(){
           '<td>'+G[s.grade]+'</td><td>'+esc(s.code)+'</td><td>'+esc(s.phone)+'</td>'+
           '<td>'+fa(due(s))+'</td><td>'+fa(paid(s.id))+'</td>'+
           '<td class="'+(debt(s)>0?'neg':'pos')+'">'+fa(debt(s))+'</td>'+
-          '<td><button class="ghost" onclick="openStudent(\''+s.id+'\')">📋</button> '+
-          '<button class="ghost" onclick="disc(\''+s.id+'\')">٪</button> '+
-          '<button class="del" onclick="delS(\''+s.id+'\')">✕</button></td></tr>';
+         '<td><button class="ghost" onclick="openStudent(\''+s.id+'\')">📋</button> '+
+'<button class="ghost" onclick="editStudent(\''+s.id+'\')">✏️ ویرایش</button> '+
+'<button class="ghost" onclick="disc(\''+s.id+'\')">٪</button> '+
+'<button class="del" onclick="delS(\''+s.id+'\')">✕</button></td></tr>';
       }))+'</div>';
 };
 
@@ -677,6 +679,37 @@ function delTeacher(id){
   D.teachers=D.teachers.filter(function(t){return t.id!==id});
   save();toast('حذف شد.');
 }
+  function editTeacher(id){
+  var t=null;
+  for(var i=0;i<D.teachers.length;i++)if(D.teachers[i].id===id)t=D.teachers[i];
+  if(!t)return;
+  openModal(
+    '<h3>ویرایش دبیر</h3>'+
+    '<div style="display:grid;gap:8px">'+
+    '<label>نام: <input id="etf" value="'+esc(t.first)+'" style="width:100%"></label>'+
+    '<label>نام خانوادگی: <input id="etl" value="'+esc(t.last)+'" style="width:100%"></label>'+
+    '<label>کد: <input id="etc" value="'+esc(t.code)+'" style="width:100%"></label>'+
+    '<label>تلفن: <input id="etph" value="'+esc(t.phone)+'" style="width:100%"></label>'+
+    '<label>درس: <input id="etsub" value="'+esc(t.subject)+'" style="width:100%"></label>'+
+    '<label>مدرک: <input id="etdeg" value="'+esc(t.degree)+'" style="width:100%"></label>'+
+    '</div>'+
+    '<div class="row" style="margin-top:14px">'+
+    '<button onclick="saveTeacherEdit(\''+t.id+'\')">ذخیره</button>'+
+    '<button class="ghost" onclick="closeModal()">انصراف</button></div>'
+  );
+}
+function saveTeacherEdit(id){
+  var t=null;
+  for(var i=0;i<D.teachers.length;i++)if(D.teachers[i].id===id)t=D.teachers[i];
+  if(!t)return;
+  var f=$('etf').value.trim(),l=$('etl').value.trim();
+  if(!f||!l)return toast('نام و نام خانوادگی لازم است.','err');
+  t.first=f;t.last=l;t.code=en($('etc').value).trim();
+  t.phone=en($('etph').value).trim();
+  t.subject=$('etsub').value.trim();
+  t.degree=$('etdeg').value.trim();
+  closeModal();save();toast('ویرایش شد.');
+}
 function openTeacher(id){
   var t=null;
   for(var i=0;i<D.teachers.length;i++)if(D.teachers[i].id===id)t=D.teachers[i];
@@ -780,6 +813,33 @@ function delS(id){
   D.attendance=D.attendance.filter(function(a){return a.sid!==id});
   D.grades=D.grades.filter(function(g){return g.sid!==id});
   save();toast('حذف شد.');
+}
+  function editStudent(id){
+  var s=getStudent(id);if(!s)return;
+  openModal(
+    '<h3>ویرایش دانش‌آموز</h3>'+
+    '<div style="display:grid;gap:8px">'+
+    '<label>نام: <input id="ef" value="'+esc(s.first)+'" style="width:100%"></label>'+
+    '<label>نام خانوادگی: <input id="el" value="'+esc(s.last)+'" style="width:100%"></label>'+
+    '<label>کد: <input id="ec" value="'+esc(s.code)+'" style="width:100%"></label>'+
+    '<label>تلفن ولی: <input id="eph" value="'+esc(s.phone)+'" style="width:100%"></label>'+
+    '<label>پایه: <select id="eg" style="width:100%">'+opts(s.grade)+'</select></label>'+
+    '<label>تخفیف (تومان): <input id="eds" value="'+(s.discount||0)+'" style="width:100%" inputmode="numeric"></label>'+
+    '</div>'+
+    '<div class="row" style="margin-top:14px">'+
+    '<button onclick="saveStudentEdit(\''+s.id+'\')">ذخیره</button>'+
+    '<button class="ghost" onclick="closeModal()">انصراف</button></div>'
+  );
+}
+function saveStudentEdit(id){
+  var s=getStudent(id);if(!s)return;
+  var f=$('ef').value.trim(),l=$('el').value.trim();
+  if(!f||!l)return toast('نام و نام خانوادگی لازم است.','err');
+  s.first=f;s.last=l;s.code=en($('ec').value).trim();
+  s.phone=en($('eph').value).trim();
+  s.grade=+$('eg').value;
+  s.discount=num($('eds').value);
+  closeModal();save();toast('ویرایش شد.');
 }
 function openStudent(id){
   var s=getStudent(id);if(!s)return;
