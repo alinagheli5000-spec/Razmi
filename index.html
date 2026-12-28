@@ -7,16 +7,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800;900&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <style>
-:root{
-  color-scheme:light;
-  --bg:#eef5f5;--card:#fff;--ink:#14213d;--mute:#5b6b7f;
-  --lapis:#1f337a;--teal:#0f8b8d;--gold:#f2b134;--red:#c23b4b;--green:#1e8e5a;
-  --line:#d5e3e4;--soft:#f6fbfb;
-}
-@media(prefers-color-scheme:dark){
-  :root{color-scheme:dark;--bg:#0e1630;--card:#172244;--ink:#eef4ff;--mute:#a7b4cc;
-  --teal:#2bb5b7;--line:#2b3960;--soft:#131c3a;--gold:#f2b134;--red:#e06b7a;--green:#3ecf8e}
-}
+:root{color-scheme:light;--bg:#eef5f5;--card:#fff;--ink:#14213d;--mute:#5b6b7f;--lapis:#1f337a;--teal:#0f8b8d;--gold:#f2b134;--red:#c23b4b;--green:#1e8e5a;--line:#d5e3e4;--soft:#f6fbfb}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0e1630;--card:#172244;--ink:#eef4ff;--mute:#a7b4cc;--teal:#2bb5b7;--line:#2b3960;--soft:#131c3a;--gold:#f2b134;--red:#e06b7a;--green:#3ecf8e}}
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
 body{font-family:Vazirmatn,Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.8;-webkit-font-smoothing:antialiased}
@@ -31,7 +23,6 @@ button:disabled{opacity:.5;cursor:not-allowed}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 input,select,textarea{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;max-width:100%}
 input:focus,select:focus,textarea:focus{border-color:var(--teal);outline:none}
-
 header{background:linear-gradient(135deg,var(--lapis),#2a4aa8);color:#fff;padding:22px 16px 0;text-align:center;position:relative;overflow:hidden}
 header::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 20%,rgba(242,177,52,.18),transparent 40%),radial-gradient(circle at 80% 0%,rgba(255,255,255,.12),transparent 40%);pointer-events:none}
 header .brand{position:relative;z-index:1}
@@ -42,24 +33,21 @@ nav button{background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:14
 nav button.on{background:var(--bg);color:var(--ink);font-weight:700}
 nav button:hover{background:rgba(255,255,255,.25)}
 nav button.on:hover{background:var(--bg)}
-
 main{max-width:1100px;margin:auto;padding:18px 14px 60px}
 .box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:16px}
 .box h2{font-size:1.15rem;margin:0 0 12px;font-weight:800;display:flex;align-items:center;gap:8px}
 .box h2 .tag{font-size:.7rem;background:var(--soft);color:var(--mute);padding:2px 8px;border-radius:20px;font-weight:600}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.row > *{flex:0 1 auto}
+.row>*{flex:0 1 auto}
 .row input:not([type=file]):not([type=checkbox]),.row select{flex:1 1 160px;min-width:0}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:18px}
 .stats .stat{background:var(--card);border-radius:14px;padding:14px;border-inline-start:6px solid var(--gold);box-shadow:0 2px 8px rgba(0,0,0,.04)}
 .stats .stat b{display:block;font-size:1.35rem;font-weight:800;margin-top:2px}
 .stats .stat span{font-size:.82rem;color:var(--mute)}
-
 .arches{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
 .arches button{height:150px;border-radius:80px 80px 14px 14px;background:linear-gradient(var(--teal),var(--lapis));border:4px double var(--gold);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-weight:600}
 .arches button b{font-size:1.15rem;font-weight:900}
 .arches button small{opacity:.85;font-size:.78rem}
-
 .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:10px}
 table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:.9rem}
 th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right}
@@ -71,45 +59,37 @@ tr:hover td{background:var(--soft)}
 .badge{display:inline-block;font-size:.72rem;padding:2px 8px;border-radius:20px;background:var(--soft);color:var(--mute);font-weight:600}
 .badge.red{background:rgba(194,59,75,.12);color:var(--red)}
 .badge.green{background:rgba(30,142,90,.12);color:var(--green)}
-.badge.gold{background:rgba(242,177,52,.18);color:#8a6300}
-@media(prefers-color-scheme:dark){.badge.gold{color:var(--gold)}}
-
 .empty{text-align:center;color:var(--mute);padding:24px;font-size:.9rem}
-
 #toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;font-size:.9rem;opacity:0;pointer-events:none;transition:.25s;z-index:200;box-shadow:0 8px 30px rgba(0,0,0,.25)}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 #toast.err{background:var(--red);color:#fff}
 #toast.ok{background:var(--green);color:#fff}
-
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;padding:16px;z-index:150}
 .modal.open{display:flex}
 .modal .sheet{background:var(--card);border-radius:18px;padding:20px;width:min(560px,100%);max-height:90vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.4)}
 .modal h3{margin:0 0 12px;font-weight:800}
 .modal .close{float:left;background:transparent;color:var(--mute);font-size:1.3rem;padding:0 6px}
-
 #receipt{display:none}
 @media print{
-  body{background:#fff}
-  header,main,nav,#toast,.modal{display:none !important}
-  #receipt{display:block;padding:30px;border:3px double #000;margin:20px;color:#000;background:#fff;font-size:14px;line-height:2}
-  #receipt h2{margin:0 0 10px}
-  #receipt table{width:100%;border-collapse:collapse}
-  #receipt td,#receipt th{border:1px solid #000;padding:6px 8px}
+body{background:#fff}
+header,main,nav,#toast,.modal{display:none !important}
+#receipt{display:block;padding:30px;border:3px double #000;margin:20px;color:#000;background:#fff;font-size:14px;line-height:2}
+#receipt h2{margin:0 0 10px}
+#receipt table{width:100%;border-collapse:collapse}
+#receipt td,#receipt th{border:1px solid #000;padding:6px 8px}
 }
-
 @media(max-width:600px){
-  header{padding:16px 10px 0}
-  nav button{padding:8px 11px;font-size:.82rem}
-  main{padding:12px 10px 60px}
-  .box{padding:13px;border-radius:14px}
-  .arches{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}
-  .arches button{height:120px}
-  .row input:not([type=file]):not([type=checkbox]),.row select{flex:1 1 100%}
+header{padding:16px 10px 0}
+nav button{padding:8px 11px;font-size:.82rem}
+main{padding:12px 10px 60px}
+.box{padding:13px;border-radius:14px}
+.arches{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}
+.arches button{height:120px}
+.row input:not([type=file]):not([type=checkbox]),.row select{flex:1 1 100%}
 }
 </style>
 </head>
 <body>
-
 <header>
   <div class="brand">
     <h1>مدرسه سروش</h1>
@@ -117,33 +97,19 @@ tr:hover td{background:var(--soft)}
   </div>
   <nav id="nav"></nav>
 </header>
-
 <main id="app"></main>
 <div id="receipt"></div>
 <div id="toast"></div>
 <div class="modal" id="modal"><div class="sheet" id="modalBody"></div></div>
-
 <script>
-/* ================== CONSTANTS ================== */
 const G=['پیش‌دبستانی','اول','دوم','سوم','چهارم','پنجم','ششم','هفتم','هشتم','نهم'];
 const KEY='soroush-v2';
 const OLD='soroush-v1';
-
-/* ================== STATE ================== */
 let D=defaultDB();
-let tab='home', grade='', q='', sortBy='name', sortDir=1, filterDebt='';
-
+let tab='home',grade='',q='',sortBy='name',sortDir=1,filterDebt='';
 function defaultDB(){
-  return {
-    students:[], pays:[], costs:[], installments:[],
-    attendance:[], grades:[],
-    fees:G.map(()=>0), seq:1000,
-    settings:{school:'دبیرستان پسرانه سروش', year:'۱۴۰۴-۱۴۰۵'},
-    terms:[{id:'t1',name:'نوبت اول'},{id:'t2',name:'نوبت دوم'}]
-  };
+  return {students:[],pays:[],costs:[],installments:[],attendance:[],grades:[],fees:G.map(()=>0),seq:1000,settings:{school:'دبیرستان پسرانه سروش',year:'۱۴۰۴-۱۴۰۵'},terms:[{id:'t1',name:'نوبت اول'},{id:'t2',name:'نوبت دوم'}]};
 }
-
-/* ================== INIT ================== */
 (function init(){
   try{
     const s=localStorage.getItem(KEY);
@@ -152,9 +118,7 @@ function defaultDB(){
       const o=localStorage.getItem(OLD);
       if(o){
         const x=JSON.parse(o);
-        D.students=x.students||[];
-        D.pays=x.pays||[];
-        D.costs=x.costs||[];
+        D.students=x.students||[];D.pays=x.pays||[];D.costs=x.costs||[];
         D.fees=Array.isArray(x.fees)?x.fees:G.map(()=>0);
         D.seq=x.seq||1000;
         saveLocal();
@@ -163,8 +127,6 @@ function defaultDB(){
   }catch(e){console.warn('init',e)}
   render();
 })();
-
-/* ================== HELPERS ================== */
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const en=s=>String(s??'').replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
@@ -172,7 +134,6 @@ const num=s=>{const v=+en(s).replace(/[,٬\s]/g,'');return isNaN(v)?0:Math.max(0
 const fa=n=>Number(n||0).toLocaleString('fa-IR')+' تومان';
 const faNum=n=>Number(n||0).toLocaleString('fa-IR');
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-
 function jalaliToday(){
   try{
     const parts=new Intl.DateTimeFormat('fa-IR-u-nu-latn',{year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()).split('/');
@@ -183,21 +144,17 @@ function jalaliToday(){
   }
 }
 const today=jalaliToday;
-
 function monthKey(dateStr){
   const s=en(dateStr).replace(/[-.]/g,'/');
   const m=s.match(/^(\d{4})\/(\d{1,2})/);
   return m?`${m[1]}/${m[2].padStart(2,'0')}`:'نامشخص';
 }
-
 const paid=id=>D.pays.filter(p=>p.sid===id&&!p.void).reduce((a,p)=>a+p.amount,0);
 const due=s=>Math.max(0,(D.fees[s.grade]||0)-(s.discount||0));
 const debt=s=>due(s)-paid(s.id);
 const sum=a=>a.reduce((t,x)=>t+x,0);
 const name=id=>{const s=D.students.find(x=>x.id===id);return s?s.first+' '+s.last:'—'};
 const getStudent=id=>D.students.find(x=>x.id===id);
-
-/* ================== TOAST ================== */
 let toastT;
 function toast(msg,type='ok'){
   const t=$('toast');
@@ -206,33 +163,18 @@ function toast(msg,type='ok'){
   clearTimeout(toastT);
   toastT=setTimeout(()=>t.className='',2600);
 }
-
-/* ================== MODAL ================== */
 function openModal(html){
   $('modalBody').innerHTML=`<button class="close" onclick="closeModal()">✕</button>`+html;
   $('modal').classList.add('open');
 }
 function closeModal(){$('modal').classList.remove('open')}
 $('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
-
-/* ================== PERSISTENCE ================== */
 function saveLocal(){
   try{localStorage.setItem(KEY,JSON.stringify(D))}
   catch(e){toast('ذخیره نشد!','err')}
 }
 function save(){saveLocal();render()}
-
-/* ================== TABS ================== */
-const tabs={
-  home:'خانه',
-  students:'دانش‌آموزان',
-  pay:'مالی',
-  att:'حضور و غیاب',
-  grades:'نمرات',
-  report:'گزارش‌ها',
-  set:'تنظیمات'
-};
-
+const tabs={home:'خانه',students:'دانش‌آموزان',pay:'مالی',att:'حضور و غیاب',grades:'نمرات',report:'گزارش‌ها',set:'تنظیمات'};
 function render(){
   $('nav').innerHTML=Object.entries(tabs).map(([k,v])=>
     `<button class="${k===tab?'on':''}" onclick="go('${k}')">${v}</button>`
@@ -240,15 +182,11 @@ function render(){
   $('app').innerHTML=views[tab]();
 }
 function go(t){tab=t;render();window.scrollTo(0,0)}
-
-/* ================== COMPONENTS ================== */
 const table=(h,rows)=>rows.length
   ?`<div class="scroll"><table><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`
   :`<div class="empty">هنوز موردی ثبت نشده است.</div>`;
-
 const opts=(sel,all)=>(all?'<option value="">همه پایه‌ها</option>':'')+
   G.map((g,i)=>`<option value="${i}" ${String(i)===String(sel)?'selected':''}>${g}</option>`).join('');
-
 function list(){
   let a=D.students.filter(s=>
     (grade===''||s.grade==grade)&&
@@ -265,10 +203,7 @@ function list(){
   });
   return a;
 }
-
-/* ================== VIEWS ================== */
 const views={
-
 home(){
   const inc=sum(D.pays.filter(p=>!p.void).map(p=>p.amount));
   const out=sum(D.costs.map(c=>c.amount));
@@ -276,7 +211,6 @@ home(){
   const todayStr=today();
   const todayAtt=D.attendance.filter(a=>a.date===todayStr);
   const presentToday=todayAtt.filter(a=>a.status==='present').length;
-
   return `
   <div class="stats">
     <div class="stat"><span>دانش‌آموزان</span><b>${faNum(D.students.length)}</b></div>
@@ -285,35 +219,23 @@ home(){
     <div class="stat"><span>موجودی</span><b class="${inc-out<0?'neg':'pos'}">${fa(inc-out)}</b></div>
     <div class="stat"><span>حاضرین امروز</span><b>${faNum(presentToday)} / ${faNum(D.students.length)}</b></div>
   </div>
-
   <div class="box">
     <h2>پایه‌ها <span class="tag">${todayStr}</span></h2>
     <div class="arches">
       ${G.map((g,i)=>`<button onclick="grade='${i}';q='';filterDebt='';go('students')">
-        <b>${g}</b>
-        <small>${faNum(D.students.filter(s=>s.grade==i).length)} دانش‌آموز</small>
+        <b>${g}</b><small>${faNum(D.students.filter(s=>s.grade==i).length)} دانش‌آموز</small>
       </button>`).join('')}
     </div>
   </div>
-
   <div class="box">
     <h2>اقساط سررسیدشده</h2>
     ${table(['دانش‌آموز','پایه','عنوان','مبلغ','سررسید','وضعیت'],
       D.installments.filter(i=>!i.paid&&en(i.dueDate)<=en(todayStr)).map(i=>{
-        const s=getStudent(i.sid);
-        if(!s)return '';
-        return `<tr>
-          <td>${esc(s.first+' '+s.last)}</td>
-          <td>${G[s.grade]}</td>
-          <td>${esc(i.title)}</td>
-          <td>${fa(i.amount)}</td>
-          <td>${esc(i.dueDate)}</td>
-          <td><span class="badge red">سررسید گذشته</span></td>
-        </tr>`;
+        const s=getStudent(i.sid);if(!s)return '';
+        return `<tr><td>${esc(s.first+' '+s.last)}</td><td>${G[s.grade]}</td><td>${esc(i.title)}</td><td>${fa(i.amount)}</td><td>${esc(i.dueDate)}</td><td><span class="badge red">سررسید گذشته</span></td></tr>`;
       }))}
   </div>`;
 },
-
 students(){
   return `
   <div class="box">
@@ -328,7 +250,6 @@ students(){
       <button onclick="addOne()">ثبت</button>
     </div>
   </div>
-
   <div class="box">
     <h2>ورود گروهی از اکسل</h2>
     <div class="row">
@@ -337,7 +258,6 @@ students(){
       <button class="alt" onclick="sample()">دانلود نمونه</button>
     </div>
   </div>
-
   <div class="box">
     <h2>لیست دانش‌آموزان <span class="tag">${faNum(list().length)} نفر</span></h2>
     <div class="row" style="margin-bottom:10px">
@@ -359,50 +279,33 @@ students(){
     ${table(['نام','پایه','کد ملی','تلفن','شهریه','پرداختی','مانده','عملیات'],
       list().map(s=>`<tr>
         <td><a href="javascript:openStudent('${s.id}')" style="color:var(--teal);text-decoration:none;font-weight:600">${esc(s.first+' '+s.last)}</a></td>
-        <td>${G[s.grade]}</td>
-        <td>${esc(s.code)}</td>
-        <td>${esc(s.phone)}</td>
-        <td>${fa(due(s))}</td>
-        <td>${fa(paid(s.id))}</td>
+        <td>${G[s.grade]}</td><td>${esc(s.code)}</td><td>${esc(s.phone)}</td>
+        <td>${fa(due(s))}</td><td>${fa(paid(s.id))}</td>
         <td class="${debt(s)>0?'neg':'pos'}">${fa(debt(s))}</td>
-        <td>
-          <button class="ghost" onclick="openStudent('${s.id}')" title="کارت">📋</button>
+        <td><button class="ghost" onclick="openStudent('${s.id}')" title="کارت">📋</button>
           <button class="ghost" onclick="disc('${s.id}')" title="تخفیف">٪</button>
-          <button class="del" onclick="delS('${s.id}')" title="حذف">✕</button>
-        </td>
-      </tr>`))}
+          <button class="del" onclick="delS('${s.id}')" title="حذف">✕</button></td></tr>`))}
   </div>`;
 },
-
 pay(){
   const inc=sum(D.pays.filter(p=>!p.void).map(p=>p.amount));
   return `
   <div class="box">
     <h2>ثبت دریافت</h2>
     <div class="row">
-      <select id="ps">
-        ${D.students.map(s=>`<option value="${s.id}">${esc(s.first+' '+s.last)} (${G[s.grade]}) — مانده: ${fa(debt(s))}</option>`).join('')}
-      </select>
+      <select id="ps">${D.students.map(s=>`<option value="${s.id}">${esc(s.first+' '+s.last)} (${G[s.grade]}) — مانده: ${fa(debt(s))}</option>`).join('')}</select>
       <input id="pa" placeholder="مبلغ (تومان)" inputmode="numeric">
-      <select id="pm">
-        <option>کارت‌خوان</option>
-        <option>واریز بانکی</option>
-        <option>نقدی</option>
-        <option>چک</option>
-      </select>
+      <select id="pm"><option>کارت‌خوان</option><option>واریز بانکی</option><option>نقدی</option><option>چک</option></select>
       <input id="pn" placeholder="شماره پیگیری/چک">
       <input id="pd" value="${today()}" placeholder="تاریخ">
       <button onclick="addPay()">ثبت دریافت</button>
     </div>
   </div>
-
   <div class="box">
     <h2>اقساط شهریه</h2>
     <div class="row">
-      <select id="is">
-        ${D.students.map(s=>`<option value="${s.id}">${esc(s.first+' '+s.last)}</option>`).join('')}
-      </select>
-      <input id="it" placeholder="عنوان قسط (مثلاً قسط اول)">
+      <select id="is">${D.students.map(s=>`<option value="${s.id}">${esc(s.first+' '+s.last)}</option>`).join('')}</select>
+      <input id="it" placeholder="عنوان قسط">
       <input id="ia" placeholder="مبلغ (تومان)" inputmode="numeric">
       <input id="idue" value="${today()}" placeholder="سررسید">
       <button onclick="addInstallment()">افزودن قسط</button>
@@ -410,46 +313,30 @@ pay(){
     <div style="margin-top:12px">
       ${table(['دانش‌آموز','عنوان','مبلغ','سررسید','وضعیت','عملیات'],
         D.installments.slice().reverse().map(i=>{
-          const s=getStudent(i.sid);
-          if(!s)return '';
+          const s=getStudent(i.sid);if(!s)return '';
           const overdue=!i.paid&&en(i.dueDate)<=en(today());
           return `<tr class="${i.paid?'void':''}">
-            <td>${esc(s.first+' '+s.last)}</td>
-            <td>${esc(i.title)}</td>
-            <td>${fa(i.amount)}</td>
-            <td>${esc(i.dueDate)}</td>
+            <td>${esc(s.first+' '+s.last)}</td><td>${esc(i.title)}</td>
+            <td>${fa(i.amount)}</td><td>${esc(i.dueDate)}</td>
             <td>${i.paid?'<span class="badge green">پرداخت‌شده</span>':overdue?'<span class="badge red">سررسید گذشته</span>':'<span class="badge">در انتظار</span>'}</td>
-            <td>
-              ${i.paid?'':`<button class="alt" onclick="markInstallment('${i.id}')">پرداخت شد</button>`}
-              <button class="del" onclick="delInstallment('${i.id}')">✕</button>
-            </td>
-          </tr>`;
+            <td>${i.paid?'':`<button class="alt" onclick="markInstallment('${i.id}')">پرداخت شد</button>`}
+              <button class="del" onclick="delInstallment('${i.id}')">✕</button></td></tr>`;
         }))}
     </div>
   </div>
-
   <div class="box">
     <h2>تاریخچه دریافت‌ها <span class="tag">${fa(inc)}</span></h2>
     ${table(['رسید','تاریخ','دانش‌آموز','مبلغ','روش','پیگیری','عملیات'],
       D.pays.slice().reverse().map(p=>`<tr class="${p.void?'void':''}">
-        <td>${p.no}</td>
-        <td>${esc(p.date)}</td>
-        <td>${esc(name(p.sid))}</td>
-        <td>${fa(p.amount)}</td>
-        <td>${p.method}</td>
-        <td>${esc(p.note)}</td>
-        <td>${p.void?'<span class="badge">باطل</span>':`
-          <button class="ghost" onclick="receipt(${p.no})">🖨 چاپ</button>
-          <button class="del" onclick="voidPay(${p.no})">ابطال</button>`}
-        </td>
-      </tr>`))}
+        <td>${p.no}</td><td>${esc(p.date)}</td><td>${esc(name(p.sid))}</td>
+        <td>${fa(p.amount)}</td><td>${p.method}</td><td>${esc(p.note)}</td>
+        <td>${p.void?'<span class="badge">باطل</span>':`<button class="ghost" onclick="receipt(${p.no})">🖨 چاپ</button>
+          <button class="del" onclick="voidPay(${p.no})">ابطال</button>`}</td></tr>`))}
   </div>`;
 },
-
 att(){
   const date=D.attDate||today();
-  const recs={};
-  D.attendance.filter(a=>a.date===date).forEach(a=>recs[a.sid]=a.status);
+  const recs={};D.attendance.filter(a=>a.date===date).forEach(a=>recs[a.sid]=a.status);
   const sts=D.students.filter(s=>grade===''||s.grade==grade);
   return `
   <div class="box">
@@ -462,100 +349,65 @@ att(){
       <button class="ghost" onclick="saveAttendance()">ذخیره</button>
     </div>
     <div class="scroll" style="margin-top:12px">
-      <table>
-        <thead><tr><th>دانش‌آموز</th><th>پایه</th><th>وضعیت</th></tr></thead>
-        <tbody>
-          ${sts.map(s=>`<tr>
-            <td>${esc(s.first+' '+s.last)}</td>
-            <td>${G[s.grade]}</td>
-            <td>
-              <select data-sid="${s.id}" class="attSel">
-                <option value="present" ${recs[s.id]==='present'?'selected':''}>حاضر</option>
-                <option value="absent" ${recs[s.id]==='absent'?'selected':''}>غایب</option>
-                <option value="late" ${recs[s.id]==='late'?'selected':''}>تأخیر</option>
-              </select>
-            </td>
-          </tr>`).join('')}
-        </tbody>
-      </table>
+      <table><thead><tr><th>دانش‌آموز</th><th>پایه</th><th>وضعیت</th></tr></thead><tbody>
+        ${sts.map(s=>`<tr><td>${esc(s.first+' '+s.last)}</td><td>${G[s.grade]}</td>
+          <td><select data-sid="${s.id}" class="attSel">
+            <option value="present" ${recs[s.id]==='present'?'selected':''}>حاضر</option>
+            <option value="absent" ${recs[s.id]==='absent'?'selected':''}>غایب</option>
+            <option value="late" ${recs[s.id]==='late'?'selected':''}>تأخیر</option>
+          </select></td></tr>`).join('')}
+      </tbody></table>
     </div>
   </div>
-
   <div class="box">
     <h2>گزارش حضور و غیاب</h2>
     ${table(['تاریخ','دانش‌آموز','وضعیت'],
       D.attendance.slice().reverse().slice(0,200).map(a=>{
-        const s=getStudent(a.sid);
-        if(!s)return '';
+        const s=getStudent(a.sid);if(!s)return '';
         const lbl={present:'حاضر',absent:'غایب',late:'تأخیر'}[a.status]||a.status;
-        return `<tr>
-          <td>${esc(a.date)}</td>
-          <td>${esc(s.first+' '+s.last)}</td>
-          <td>${lbl}</td>
-        </tr>`;
+        return `<tr><td>${esc(a.date)}</td><td>${esc(s.first+' '+s.last)}</td><td>${lbl}</td></tr>`;
       }))}
   </div>`;
 },
-
 grades(){
   const term=D.currentTerm||D.terms[0].id;
   return `
   <div class="box">
     <h2>ثبت نمره</h2>
     <div class="row">
-      <select id="grS">
-        ${D.students.map(s=>`<option value="${s.id}">${esc(s.first+' '+s.last)}</option>`).join('')}
-      </select>
-      <select id="grT">
-        ${D.terms.map(t=>`<option value="${t.id}" ${t.id===term?'selected':''}>${esc(t.name)}</option>`).join('')}
-      </select>
+      <select id="grS">${D.students.map(s=>`<option value="${s.id}">${esc(s.first+' '+s.last)}</option>`).join('')}</select>
+      <select id="grT">${D.terms.map(t=>`<option value="${t.id}" ${t.id===term?'selected':''}>${esc(t.name)}</option>`).join('')}</select>
       <input id="grSub" placeholder="درس">
       <input id="grVal" placeholder="نمره (۰ تا ۲۰)" inputmode="decimal">
       <button onclick="addGrade()">ثبت</button>
     </div>
   </div>
-
   <div class="box">
     <h2>نمرات ثبت‌شده</h2>
     ${table(['دانش‌آموز','نوبت','درس','نمره','عملیات'],
       D.grades.slice().reverse().map(g=>{
-        const s=getStudent(g.sid);
-        if(!s)return '';
+        const s=getStudent(g.sid);if(!s)return '';
         const t=D.terms.find(x=>x.id===g.term);
-        return `<tr>
-          <td>${esc(s.first+' '+s.last)}</td>
-          <td>${esc(t?t.name:'')}</td>
-          <td>${esc(g.subject)}</td>
-          <td class="${g.value<10?'neg':''}">${faNum(g.value)}</td>
-          <td><button class="del" onclick="delGrade('${g.id}')">✕</button></td>
-        </tr>`;
+        return `<tr><td>${esc(s.first+' '+s.last)}</td><td>${esc(t?t.name:'')}</td>
+          <td>${esc(g.subject)}</td><td class="${g.value<10?'neg':''}">${faNum(g.value)}</td>
+          <td><button class="del" onclick="delGrade('${g.id}')">✕</button></td></tr>`;
       }))}
   </div>
-
   <div class="box">
     <h2>کارنامه</h2>
     <div class="row">
-      <select id="repS">
-        ${D.students.map(s=>`<option value="${s.id}">${esc(s.first+' '+s.last)}</option>`).join('')}
-      </select>
-      <select id="repT">
-        ${D.terms.map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join('')}
-      </select>
+      <select id="repS">${D.students.map(s=>`<option value="${s.id}">${esc(s.first+' '+s.last)}</option>`).join('')}</select>
+      <select id="repT">${D.terms.map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join('')}</select>
       <button onclick="showReport()">نمایش</button>
     </div>
     <div id="reportOut" style="margin-top:12px"></div>
   </div>`;
 },
-
 report(){
   const month={};
-  const add=(d,k,v)=>{
-    const m=monthKey(d);
-    (month[m]??={i:0,o:0})[k]+=v;
-  };
+  const add=(d,k,v)=>{const m=monthKey(d);(month[m]??={i:0,o:0})[k]+=v};
   D.pays.filter(p=>!p.void).forEach(p=>add(p.date,'i',p.amount));
   D.costs.forEach(c=>add(c.date,'o',c.amount));
-
   return `
   <div class="box">
     <div class="row">
@@ -563,55 +415,35 @@ report(){
       <button class="alt" onclick="printDebtors()">چاپ لیست بدهکاران</button>
     </div>
   </div>
-
   <div class="box">
     <h2>عملکرد ماهانه</h2>
     ${table(['ماه','درآمد','هزینه','تراز'],
       Object.keys(month).sort().reverse().map(m=>`<tr>
-        <td>${esc(m)}</td>
-        <td>${fa(month[m].i)}</td>
-        <td>${fa(month[m].o)}</td>
-        <td class="${month[m].i<month[m].o?'neg':'pos'}">${fa(month[m].i-month[m].o)}</td>
-      </tr>`))}
+        <td>${esc(m)}</td><td>${fa(month[m].i)}</td><td>${fa(month[m].o)}</td>
+        <td class="${month[m].i<month[m].o?'neg':'pos'}">${fa(month[m].i-month[m].o)}</td></tr>`))}
   </div>
-
   <div class="box">
     <h2>وضعیت پایه‌ها</h2>
     ${table(['پایه','تعداد','کل شهریه','وصول‌شده','مانده'],
       G.map((g,i)=>{
         const a=D.students.filter(s=>s.grade==i);
-        return `<tr>
-          <td>${g}</td>
-          <td>${faNum(a.length)}</td>
+        return `<tr><td>${g}</td><td>${faNum(a.length)}</td>
           <td>${fa(sum(a.map(due)))}</td>
           <td>${fa(sum(a.map(s=>paid(s.id))))}</td>
-          <td>${fa(sum(a.map(s=>Math.max(0,debt(s)))))}</td>
-        </tr>`;
+          <td>${fa(sum(a.map(s=>Math.max(0,debt(s)))))}</td></tr>`;
       }))}
   </div>
-
   <div class="box">
     <h2>بدهکاران</h2>
     ${table(['نام','پایه','تلفن ولی','بدهی'],
       D.students.filter(s=>debt(s)>0).sort((a,b)=>debt(b)-debt(a)).map(s=>`<tr>
-        <td>${esc(s.first+' '+s.last)}</td>
-        <td>${G[s.grade]}</td>
-        <td>${esc(s.phone)}</td>
-        <td class="neg">${fa(debt(s))}</td>
-      </tr>`))}
+        <td>${esc(s.first+' '+s.last)}</td><td>${G[s.grade]}</td>
+        <td>${esc(s.phone)}</td><td class="neg">${fa(debt(s))}</td></tr>`))}
   </div>
-
   <div class="box">
     <h2>هزینه‌ها</h2>
     <div class="row">
-      <select id="ck">
-        <option>حقوق</option>
-        <option>اجاره</option>
-        <option>قبوض</option>
-        <option>تجهیزات</option>
-        <option>تعمیرات</option>
-        <option>سایر</option>
-      </select>
+      <select id="ck"><option>حقوق</option><option>اجاره</option><option>قبوض</option><option>تجهیزات</option><option>تعمیرات</option><option>سایر</option></select>
       <input id="ct" placeholder="شرح">
       <input id="ca" placeholder="مبلغ (تومان)" inputmode="numeric">
       <input id="cd" value="${today()}" placeholder="تاریخ">
@@ -620,16 +452,12 @@ report(){
     <div style="margin-top:12px">
       ${table(['تاریخ','دسته','شرح','مبلغ','عملیات'],
         D.costs.slice().reverse().map(c=>`<tr>
-          <td>${esc(c.date)}</td>
-          <td>${c.kind}</td>
-          <td>${esc(c.text)}</td>
+          <td>${esc(c.date)}</td><td>${c.kind}</td><td>${esc(c.text)}</td>
           <td>${fa(c.amount)}</td>
-          <td><button class="del" onclick="delC('${c.id}')">✕</button></td>
-        </tr>`))}
+          <td><button class="del" onclick="delC('${c.id}')">✕</button></td></tr>`))}
     </div>
   </div>`;
 },
-
 set(){
   return `
   <div class="box">
@@ -637,11 +465,9 @@ set(){
     <div class="stats">
       ${G.map((g,i)=>`<label style="display:block;font-size:.85rem">${g}
         <input style="width:100%;margin-top:4px" value="${D.fees[i]||0}" inputmode="numeric"
-          onchange="D.fees[${i}]=num(this.value);save()">
-      </label>`).join('')}
+          onchange="D.fees[${i}]=num(this.value);save()"></label>`).join('')}
     </div>
   </div>
-
   <div class="box">
     <h2>تنظیمات مدرسه</h2>
     <div class="row">
@@ -649,20 +475,15 @@ set(){
       <label>سال تحصیلی: <input value="${esc(D.settings.year)}" onchange="D.settings.year=this.value;save()"></label>
     </div>
   </div>
-
   <div class="box">
     <h2>نوبت‌های تحصیلی</h2>
     <div class="row">
       <input id="termName" placeholder="نام نوبت (مثلاً نوبت سوم)">
       <button onclick="addTerm()">افزودن نوبت</button>
     </div>
-    <div style="margin-top:10px">
-      ${D.terms.map(t=>`<span class="badge" style="margin:3px">${esc(t.name)}
-        <button class="del" style="padding:2px 6px;font-size:.7rem" onclick="delTerm('${t.id}')">✕</button>
-      </span>`).join('')}
-    </div>
+    <div style="margin-top:10px">${D.terms.map(t=>`<span class="badge" style="margin:3px">${esc(t.name)}
+      <button class="del" style="padding:2px 6px;font-size:.7rem" onclick="delTerm('${t.id}')">✕</button></span>`).join('')}</div>
   </div>
-
   <div class="box">
     <h2>پشتیبان‌گیری</h2>
     <div class="row">
@@ -675,14 +496,8 @@ set(){
   </div>`;
 }
 };
-
-/* ================== ACTIONS ================== */
-
-/* ---- Students ---- */
 function student(g,f,l,c,ph,ds){
-  f=String(f??'').trim();
-  l=String(l??'').trim();
-  c=en(c).trim();
+  f=String(f??'').trim();l=String(l??'').trim();c=en(c).trim();
   if(!f||!l)return false;
   if(D.students.some(s=>c?s.code===c:s.first===f&&s.last===l&&s.grade===g))return false;
   D.students.push({id:uid(),grade:g,first:f,last:l,code:c,phone:en(ph),discount:num(ds)});
@@ -708,60 +523,34 @@ async function importX(el){
       const ds=r['تخفیف']||r['discount']||0;
       if(student(g,f,l,c,ph,ds))n++;
     });
-    grade=String(g);
-    save();
+    grade=String(g);save();
     toast(`${n} دانش‌آموز اضافه شد؛ ${rows.length-n} ردیف تکراری یا ناقص.`);
   }catch(e){toast('فایل خوانده نشد.','err')}
   el.value='';
 }
 function xl(file,sheets){
   const wb=XLSX.utils.book_new();
-  for(const[n,r]of Object.entries(sheets))
-    XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(r),n);
+  for(const[n,r]of Object.entries(sheets))XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(r),n);
   XLSX.writeFile(wb,file);
 }
-const sRows=a=>[
-  ['نام','نام خانوادگی','پایه','کد ملی','تلفن ولی','تخفیف','شهریه','پرداختی','مانده'],
-  ...a.map(s=>[s.first,s.last,G[s.grade],s.code,s.phone,s.discount,due(s),paid(s.id),debt(s)])
-];
-function sample(){
-  xl('namune.xlsx',{'لیست':[
-    ['نام','نام خانوادگی','کد ملی','تلفن ولی','تخفیف'],
-    ['علی','رضایی','0012345678','09120000000',0]
-  ]});
-}
+const sRows=a=>[['نام','نام خانوادگی','پایه','کد ملی','تلفن ولی','تخفیف','شهریه','پرداختی','مانده'],
+  ...a.map(s=>[s.first,s.last,G[s.grade],s.code,s.phone,s.discount,due(s),paid(s.id),debt(s)])];
+function sample(){xl('namune.xlsx',{'لیست':[['نام','نام خانوادگی','کد ملی','تلفن ولی','تخفیف'],['علی','رضایی','0012345678','09120000000',0]]})}
 function exportList(){xl('students.xlsx',{'دانش‌آموزان':sRows(list())})}
 function exportAll(){
   xl('soroush-report.xlsx',{
     'دانش‌آموزان':sRows(D.students),
-    'دریافت‌ها':[
-      ['رسید','تاریخ','دانش‌آموز','مبلغ','روش','پیگیری','وضعیت'],
-      ...D.pays.map(p=>[p.no,p.date,name(p.sid),p.amount,p.method,p.note,p.void?'باطل':'معتبر'])
-    ],
-    'هزینه‌ها':[
-      ['تاریخ','دسته','شرح','مبلغ'],
-      ...D.costs.map(c=>[c.date,c.kind,c.text,c.amount])
-    ],
-    'اقساط':[
-      ['دانش‌آموز','عنوان','مبلغ','سررسید','پرداخت‌شده'],
-      ...D.installments.map(i=>[name(i.sid),i.title,i.amount,i.dueDate,i.paid?'بله':'خیر'])
-    ],
-    'حضور و غیاب':[
-      ['تاریخ','دانش‌آموز','وضعیت'],
-      ...D.attendance.map(a=>[a.date,name(a.sid),a.status])
-    ],
-    'نمرات':[
-      ['دانش‌آموز','نوبت','درس','نمره'],
-      ...D.grades.map(g=>{
-        const t=D.terms.find(x=>x.id===g.term);
-        return [name(g.sid),t?t.name:'',g.subject,g.value];
-      })
-    ]
+    'دریافت‌ها':[['رسید','تاریخ','دانش‌آموز','مبلغ','روش','پیگیری','وضعیت'],
+      ...D.pays.map(p=>[p.no,p.date,name(p.sid),p.amount,p.method,p.note,p.void?'باطل':'معتبر'])],
+    'هزینه‌ها':[['تاریخ','دسته','شرح','مبلغ'],...D.costs.map(c=>[c.date,c.kind,c.text,c.amount])],
+    'اقساط':[['دانش‌آموز','عنوان','مبلغ','سررسید','پرداخت‌شده'],
+      ...D.installments.map(i=>[name(i.sid),i.title,i.amount,i.dueDate,i.paid?'بله':'خیر'])],
+    'حضور و غیاب':[['تاریخ','دانش‌آموز','وضعیت'],...D.attendance.map(a=>[a.date,name(a.sid),a.status])],
+    'نمرات':[['دانش‌آموز','نوبت','درس','نمره'],...D.grades.map(g=>{const t=D.terms.find(x=>x.id===g.term);return[name(g.sid),t?t.name:'',g.subject,g.value]})]
   });
 }
 function disc(id){
-  const s=getStudent(id);
-  if(!s)return;
+  const s=getStudent(id);if(!s)return;
   const v=prompt('مبلغ تخفیف (تومان):',s.discount);
   if(v!==null){s.discount=num(v);save();toast('تخفیف اعمال شد.')}
 }
@@ -772,20 +561,16 @@ function delS(id){
   D.installments=D.installments.filter(i=>i.sid!==id);
   D.attendance=D.attendance.filter(a=>a.sid!==id);
   D.grades=D.grades.filter(g=>g.sid!==id);
-  save();
-  toast('حذف شد.');
+  save();toast('حذف شد.');
 }
-
 function openStudent(id){
-  const s=getStudent(id);
-  if(!s)return;
+  const s=getStudent(id);if(!s)return;
   const pays=D.pays.filter(p=>p.sid===id).slice().reverse();
   const insts=D.installments.filter(i=>i.sid===id);
   openModal(`
     <h3>${esc(s.first+' '+s.last)} <span class="badge">${G[s.grade]}</span></h3>
     <div class="row" style="margin-bottom:10px;font-size:.88rem;color:var(--mute)">
-      <span>کد ملی: ${esc(s.code||'—')}</span>
-      <span>تلفن: ${esc(s.phone||'—')}</span>
+      <span>کد ملی: ${esc(s.code||'—')}</span><span>تلفن: ${esc(s.phone||'—')}</span>
     </div>
     <div class="stats" style="margin-bottom:12px">
       <div class="stat"><span>شهریه</span><b>${fa(due(s))}</b></div>
@@ -794,56 +579,33 @@ function openStudent(id){
     </div>
     <h4 style="margin:10px 0 6px">اقساط</h4>
     ${insts.length?table(['عنوان','مبلغ','سررسید','وضعیت'],
-      insts.map(i=>`<tr class="${i.paid?'void':''}">
-        <td>${esc(i.title)}</td>
-        <td>${fa(i.amount)}</td>
-        <td>${esc(i.dueDate)}</td>
-        <td>${i.paid?'پرداخت‌شده':'در انتظار'}</td>
-      </tr>`)):'<div class="empty">قسطی ثبت نشده</div>'}
+      insts.map(i=>`<tr class="${i.paid?'void':''}"><td>${esc(i.title)}</td><td>${fa(i.amount)}</td>
+        <td>${esc(i.dueDate)}</td><td>${i.paid?'پرداخت‌شده':'در انتظار'}</td></tr>`)):'<div class="empty">قسطی ثبت نشده</div>'}
     <h4 style="margin:10px 0 6px">تاریخچه پرداخت</h4>
     ${pays.length?table(['رسید','تاریخ','مبلغ','روش'],
-      pays.map(p=>`<tr class="${p.void?'void':''}">
-        <td>${p.no}</td>
-        <td>${esc(p.date)}</td>
-        <td>${fa(p.amount)}</td>
-        <td>${p.method}</td>
-      </tr>`)):'<div class="empty">پرداختی ثبت نشده</div>'}
+      pays.map(p=>`<tr class="${p.void?'void':''}"><td>${p.no}</td><td>${esc(p.date)}</td>
+        <td>${fa(p.amount)}</td><td>${p.method}</td></tr>`)):'<div class="empty">پرداختی ثبت نشده</div>'}
     <div class="row" style="margin-top:14px">
       <button onclick="disc('${s.id}');closeModal();render()">تغییر تخفیف</button>
       <button class="ghost" onclick="closeModal()">بستن</button>
-    </div>
-  `);
+    </div>`);
 }
-
-/* ---- Pays ---- */
 function addPay(){
   const a=num($('pa').value),sid=$('ps').value;
   if(!sid||!a)return toast('دانش‌آموز و مبلغ را وارد کنید.','err');
-  const s=getStudent(sid);
-  if(!s)return toast('دانش‌آموز یافت نشد.','err');
+  const s=getStudent(sid);if(!s)return toast('دانش‌آموز یافت نشد.','err');
   if(a>debt(s)&&!confirm('مبلغ از مانده بدهی بیشتر است. ثبت شود؟'))return;
-  D.pays.push({
-    no:++D.seq,sid,amount:a,
-    method:$('pm').value,
-    note:$('pn').value,
-    date:$('pd').value||today()
-  });
-  save();
-  toast('دریافت ثبت شد.');
+  D.pays.push({no:++D.seq,sid,amount:a,method:$('pm').value,note:$('pn').value,date:$('pd').value||today()});
+  save();toast('دریافت ثبت شد.');
 }
 function voidPay(no){
   if(!confirm('این رسید باطل شود؟'))return;
-  const p=D.pays.find(x=>x.no===no);
-  if(!p)return;
-  p.void=true;
-  save();
-  toast('رسید باطل شد.');
+  const p=D.pays.find(x=>x.no===no);if(!p)return;
+  p.void=true;save();toast('رسید باطل شد.');
 }
 function receipt(no){
-  const p=D.pays.find(x=>x.no===no);
-  if(!p)return;
-  const s=getStudent(p.sid);
-  if(!s)return;
+  const p=D.pays.find(x=>x.no===no);if(!p)return;
+  const s=getStudent(p.sid);if(!s)return;
   $('receipt').innerHTML=`
     <h2>${esc(D.settings.school)}</h2>
     <p style="text-align:center">رسید دریافت شهریه</p>
@@ -854,54 +616,35 @@ function receipt(no){
       <tr><th>روش</th><td>${esc(p.method)}</td><th>پیگیری</th><td>${esc(p.note||'—')}</td></tr>
       <tr><th>مانده فعلی</th><td colspan="3">${fa(debt(s))}</td></tr>
     </table>
-    <p style="margin-top:30px">مهر و امضا: ................................</p>
-  `;
+    <p style="margin-top:30px">مهر و امضا: ................................</p>`;
   setTimeout(()=>window.print(),50);
 }
-
-/* ---- Installments ---- */
 function addInstallment(){
   const sid=$('is').value,t=$('it').value.trim(),a=num($('ia').value),d=$('idue').value;
   if(!sid||!t||!a)return toast('دانش‌آموز، عنوان و مبلغ لازم است.','err');
   D.installments.push({id:uid(),sid,title:t,amount:a,dueDate:d||today(),paid:false});
-  save();
-  toast('قسط افزوده شد.');
+  save();toast('قسط افزوده شد.');
 }
 function markInstallment(id){
-  const i=D.installments.find(x=>x.id===id);
-  if(!i)return;
+  const i=D.installments.find(x=>x.id===id);if(!i)return;
   i.paid=true;
-  D.pays.push({
-    no:++D.seq,sid:i.sid,amount:i.amount,
-    method:'قسط',note:i.title,date:today()
-  });
-  save();
-  toast('قسط پرداخت‌شده ثبت شد.');
+  D.pays.push({no:++D.seq,sid:i.sid,amount:i.amount,method:'قسط',note:i.title,date:today()});
+  save();toast('قسط پرداخت‌شده ثبت شد.');
 }
 function delInstallment(id){
   if(!confirm('حذف شود؟'))return;
-  D.installments=D.installments.filter(x=>x.id!==id);
-  save();
+  D.installments=D.installments.filter(x=>x.id!==id);save();
 }
-
-/* ---- Costs ---- */
 function addCost(){
   const a=num($('ca').value);
   if(!a)return toast('مبلغ را وارد کنید.','err');
-  D.costs.push({
-    id:uid(),kind:$('ck').value,text:$('ct').value,
-    amount:a,date:$('cd').value||today()
-  });
-  save();
-  toast('هزینه ثبت شد.');
+  D.costs.push({id:uid(),kind:$('ck').value,text:$('ct').value,amount:a,date:$('cd').value||today()});
+  save();toast('هزینه ثبت شد.');
 }
 function delC(id){
   if(!confirm('هزینه حذف شود؟'))return;
-  D.costs=D.costs.filter(c=>c.id!==id);
-  save();
+  D.costs=D.costs.filter(c=>c.id!==id);save();
 }
-
-/* ---- Attendance ---- */
 function markAll(status){
   D.students.filter(s=>grade===''||s.grade==grade).forEach(s=>{
     const sel=document.querySelector(`.attSel[data-sid="${s.id}"]`);
@@ -918,57 +661,41 @@ function saveAttendance(){
     D.attendance=D.attendance.filter(a=>!(a.sid===sid&&a.date===date));
     D.attendance.push({sid,date,status:sel.value});
   });
-  save();
-  toast('حضور و غیاب ذخیره شد.');
+  save();toast('حضور و غیاب ذخیره شد.');
 }
-
-/* ---- Grades ---- */
 function addGrade(){
   const sid=$('grS').value,tid=$('grT').value,sub=$('grSub').value.trim(),v=+en($('grVal').value);
   if(!sid||!sub||isNaN(v)||v<0||v>20)return toast('نام درس و نمره بین ۰ تا ۲۰ لازم است.','err');
   D.grades.push({id:uid(),sid,term:tid,subject:sub,value:v});
-  save();
-  toast('نمره ثبت شد.');
+  save();toast('نمره ثبت شد.');
 }
 function delGrade(id){
   if(!confirm('نمره حذف شود؟'))return;
-  D.grades=D.grades.filter(g=>g.id!==id);
-  save();
+  D.grades=D.grades.filter(g=>g.id!==id);save();
 }
 function showReport(){
   const sid=$('repS').value,tid=$('repT').value;
-  const s=getStudent(sid);
-  if(!s)return;
+  const s=getStudent(sid);if(!s)return;
   const gs=D.grades.filter(g=>g.sid===sid&&g.term===tid);
   const avg=gs.length?sum(gs.map(g=>g.value))/gs.length:0;
   const t=D.terms.find(x=>x.id===tid);
   $('reportOut').innerHTML=`
     <div class="box" style="margin:0">
       <h3 style="margin:0 0 8px">کارنامه ${esc(s.first+' '+s.last)} — ${esc(t?t.name:'')}</h3>
-      ${table(['درس','نمره'],gs.map(g=>`<tr>
-        <td>${esc(g.subject)}</td>
-        <td class="${g.value<10?'neg':''}">${faNum(g.value)}</td>
-      </tr>`))}
+      ${table(['درس','نمره'],gs.map(g=>`<tr><td>${esc(g.subject)}</td>
+        <td class="${g.value<10?'neg':''}">${faNum(g.value)}</td></tr>`))}
       <p style="margin-top:10px"><b>معدل: ${faNum(avg.toFixed(2))}</b></p>
     </div>`;
 }
-
-/* ---- Terms ---- */
 function addTerm(){
-  const n=$('termName').value.trim();
-  if(!n)return toast('نام نوبت را وارد کنید.','err');
-  D.terms.push({id:uid(),name:n});
-  save();
-  toast('نوبت افزوده شد.');
+  const n=$('termName').value.trim();if(!n)return toast('نام نوبت را وارد کنید.','err');
+  D.terms.push({id:uid(),name:n});save();toast('نوبت افزوده شد.');
 }
 function delTerm(id){
   if(D.terms.length<=1)return toast('حداقل یک نوبت لازم است.','err');
   if(D.grades.some(g=>g.term===id))return toast('این نوبت نمره دارد.','err');
-  D.terms=D.terms.filter(t=>t.id!==id);
-  save();
+  D.terms=D.terms.filter(t=>t.id!==id);save();
 }
-
-/* ---- Reports ---- */
 function printDebtors(){
   const ds=D.students.filter(s=>debt(s)>0).sort((a,b)=>debt(b)-debt(a));
   const total=sum(ds.map(debt));
@@ -977,26 +704,15 @@ function printDebtors(){
     <p>تاریخ چاپ: ${today()} — تعداد: ${faNum(ds.length)} — مجموع: ${fa(total)}</p>
     <table>
       <thead><tr><th>#</th><th>نام</th><th>پایه</th><th>تلفن ولی</th><th>بدهی</th></tr></thead>
-      <tbody>
-        ${ds.map((s,i)=>`<tr>
-          <td>${i+1}</td>
-          <td>${esc(s.first+' '+s.last)}</td>
-          <td>${G[s.grade]}</td>
-          <td>${esc(s.phone)}</td>
-          <td>${fa(debt(s))}</td>
-        </tr>`).join('')}
-      </tbody>
-    </table>
-  `;
+      <tbody>${ds.map((s,i)=>`<tr><td>${i+1}</td><td>${esc(s.first+' '+s.last)}</td>
+        <td>${G[s.grade]}</td><td>${esc(s.phone)}</td><td>${fa(debt(s))}</td></tr>`).join('')}</tbody>
+    </table>`;
   setTimeout(()=>window.print(),50);
 }
-
-/* ---- Backup ---- */
 function backup(){
   const a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([JSON.stringify(D,null,2)],{type:'application/json'}));
-  a.download=`soroush-backup-${Date.now()}.json`;
-  a.click();
+  a.download=`soroush-backup-${Date.now()}.json`;a.click();
 }
 async function restore(el){
   if(!el.files[0])return;
@@ -1007,23 +723,16 @@ async function restore(el){
     if(!confirm('اطلاعات فعلی جایگزین شود؟'))return;
     D=Object.assign(defaultDB(),x);
     if(D.fees.length!==G.length)D.fees=G.map((_,i)=>D.fees[i]||0);
-    save();
-    toast('بازیابی شد.');
+    save();toast('بازیابی شد.');
   }catch(e){toast('فایل پشتیبان معتبر نیست.','err')}
   el.value='';
 }
 function resetAll(){
   if(!confirm('همه داده‌ها پاک شود؟ این عمل بازگشت‌پذیر نیست.'))return;
   if(!confirm('مطمئنی؟'))return;
-  D=defaultDB();
-  save();
-  toast('پاک شد.');
+  D=defaultDB();save();toast('پاک شد.');
 }
-
-/* ================== GLOBAL ================== */
-window.addEventListener('keydown',e=>{
-  if(e.key==='Escape')closeModal();
-});
+window.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
 </script>
 </body>
 </html>
