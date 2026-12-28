@@ -6,6 +6,7 @@
 <title>دبیرستان پسرانه سروش</title>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800;900&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{color-scheme:light;--bg:#eef5f5;--card:#fff;--ink:#14213d;--mute:#5b6b7f;--lapis:#1f337a;--teal:#0f8b8d;--gold:#f2b134;--red:#c23b4b;--green:#1e8e5a;--line:#d5e3e4;--soft:#f6fbfb}
 @media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0e1630;--card:#172244;--ink:#eef4ff;--mute:#a7b4cc;--teal:#2bb5b7;--line:#2b3960;--soft:#131c3a;--gold:#f2b134;--red:#e06b7a;--green:#3ecf8e}}
@@ -91,15 +92,18 @@ main{padding:12px 10px 60px}
 <div class="modal" id="modal"><div class="sheet" id="modalBody"></div></div>
 
 <script>
+var SUPABASE_URL='https://lqotjchoxacpbuvnwikv.supabase.co';
+var SUPABASE_KEY='sb_publishable_W9iREWvFBvu1AwE3WYtwbA_zSgbASHq';
+var supabase=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
 var G=['پیش‌دبستانی','اول','دوم','سوم','چهارم','پنجم','ششم','هفتم','هشتم','نهم'];
 var KEY='soroush-v2';
-var SEED_KEY='soroush-seed-v2';
 var D={students:[],teachers:[],pays:[],costs:[],installments:[],attendance:[],grades:[],fees:G.map(function(){return 0}),seq:1000,settings:{school:'دبیرستان پسرانه سروش',year:'۱۴۰۴-۱۴۰۵'},terms:[{id:'t1',name:'نوبت اول'},{id:'t2',name:'نوبت دوم'}]};
 var tab='home',grade='',q='',sortBy='name',sortDir=1,filterDebt='';
+var online=false;
 
-/* داده‌های اولیه از ۹ اکسل: [پایه, نام, نام خانوادگی, کد] */
+/* داده‌های اولیه از ۹ اکسل */
 var SEED=[
-/* پیش‌دبستانی (0) */
 [0,'ارسین','شیخ کانلو','3622'],[0,'الوین','بابازاده','3621'],[0,'علیسان','پاک روان','3564'],
 [0,'یونس','محمد پور','3563'],[0,'ابراهیم','معصومی','3483'],[0,'محمد','خان محمدی','3482'],
 [0,'دیار','جلی باقو','3481'],[0,'ماهان','عمیرزاده','3480'],[0,'علیسا','جواد زاده','3479'],
@@ -107,7 +111,6 @@ var SEED=[
 [0,'آراز','شریعت خواه','3475'],[0,'سردار','دلیلی','3474'],[0,'امیر حسین','علی زاده','3411'],
 [0,'علی','نبی دوست','3408'],[0,'آیهان','مافی','3314'],[0,'احسان','مشهدی','3288'],
 [0,'آیهان','مقدم','3249'],
-/* اول (1) */
 [1,'دومان','حسن نژاد','3623'],[1,'محمد کیان','لک','3620'],[1,'کایا','نعمتی','3619'],
 [1,'مهیار','سعیدی','3614'],[1,'ائلمان','فیض یاب','3611'],[1,'امیر محمد','جلایر سرنق','3609'],
 [1,'طاها','اظهری حبشی','3608'],[1,'آراز','جهان روشن','3497'],[1,'سالار','عبدالله پور','3496'],
@@ -123,7 +126,6 @@ var SEED=[
 [1,'آیاز','مطلبی','3261'],[1,'کارن','مقصودی','3256'],[1,'هیوا','مقصودی لشگران','3253'],
 [1,'فریان','شیخکانلو','3252'],[1,'امیر علی','غفاری','3236'],[1,'آرین','جعفر زاده','3235'],
 [1,'امیر علی','نادم گردیان','3217'],[1,'سوران','علیزاده گزیک','3213'],
-/* دوم (2) */
 [2,'آیکان','مسلمی','3625'],[2,'امیر رضا','صدیقی چهارستون','3624'],[2,'آتیلا','مسلمی کهنه شهری','3578'],
 [2,'امیر رضا','کوهی','3577'],[2,'رادمان','قمری','3576'],[2,'حافظ','راعی شورگل','3575'],
 [2,'پیمان','درویش','3574'],[2,'علی اصغر','ثوابی دیلمقانی','3573'],[2,'علیسان','نریمانی کهنه شهری','3572'],
@@ -138,7 +140,6 @@ var SEED=[
 [2,'آیهان','ابراهیمی','3298'],[2,'امیر ارسلان','جهان آرا','3297'],[2,'محمد طاها','پوررضا','3258'],
 [2,'آرسین','صمدی','3255'],[2,'سبحان','سرخوش','3245'],[2,'آراز','یاقوتی','3238'],
 [2,'عطا','مقدس','3221'],
-/* سوم (3) */
 [3,'امیر حسین','محمد زاده چنقرالو','3631'],[3,'امیر جواد','علی زاده','3626'],[3,'محمد صالح','فریدی','3615'],
 [3,'محمد طاها','نوشاد','3588'],[3,'محمد طاها','عدالتجو','3587'],[3,'حسین','اقبالجو قره قشلاقی','3586'],
 [3,'محمد ایلیا','اسدالهی','3585'],[3,'علی اصغر','موذنی اهرنجانی','3584'],[3,'رضا','مندوله کانی سالطان احمد','3583'],
@@ -152,7 +153,6 @@ var SEED=[
 [3,'محمد رضا','موسوی','3243'],[3,'سیروان','دلیلی','3242'],[3,'امیر رضا','بهمنی','3233'],
 [3,'امیر رضا','لطفی','3232'],[3,'علی','رستمی زاد','3231'],[3,'امیر علی','لطفی','3226'],
 [3,'مهرسام','اطمانی','3218'],
-/* چهارم (4) */
 [4,'پرهام','نعمتی دیرعلی','3596'],[4,'امیر عباس','قصبه','3595'],[4,'ابوالفضل','دشتبانی سلماسی','3594'],
 [4,'آیهان','درویشی','3593'],[4,'مهران','خاک زاده','3592'],[4,'ماجد','پاکی دله زی','3591'],
 [4,'سید فراز','قدوسی','3590'],[4,'صدرا','تیموری','3589'],[4,'کوروش','بابایی','3531'],
@@ -167,7 +167,6 @@ var SEED=[
 [4,'امیر پارسا','پور حسن','3257'],[4,'علیسان','الهیارپور','3248'],[4,'علیسان','تیمور پور','3246'],
 [4,'محمد رضا','مهرخو','3240'],[4,'امیر عباس','آقازاده','3230'],[4,'ابوالفضل','بهرامی','3225'],
 [4,'میثاق','حاجی زاده','3220'],
-/* پنجم (5) */
 [5,'امیر حسین','نریمانی','3616'],[5,'علیرضا','نصابی','3604'],[5,'صدرا','معصومی','3603'],
 [5,'پارسا','فریدونی','3602'],[5,'ائلمان','دباغ','3601'],[5,'علیرضا','جلایر سرنقی','3600'],
 [5,'محمد امین','میرزایی حبشی','3599'],[5,'سراج','لطفی شورگلی','3598'],[5,'سامران','عرفانیان','3597'],
@@ -182,7 +181,6 @@ var SEED=[
 [5,'میثم','علی زاده','3251'],[5,'ابوالفضل','قاسمی','3241'],[5,'ابراهیم','رهبری','3229'],
 [5,'ارحام','سیدی','3228'],[5,'ابوالفضل','غلام زاده','3227'],[5,'رسا','صمد زاده','3224'],
 [5,'امیر عباس','حسن بگلو','3219'],
-/* ششم (6) */
 [6,'آردا','سعیدی','3630'],[6,'ایلیار','عالی زاد','3617'],[6,'ابوالفضل','نیک پور کهنه شهری','3607'],
 [6,'علی','محمد نژاد','3606'],[6,'آیدین','حاتمی یوشانلویی','3605'],[6,'علی اصغر','طاقت خواه','3555'],
 [6,'سپهر','محمدی','3554'],[6,'اسحاق','بدری','3552'],[6,'آروین','سلمانی','3551'],
@@ -192,7 +190,6 @@ var SEED=[
 [6,'عطا','کریمی','3389'],[6,'محمد جواد','محمدی','3388'],[6,'احسان','خواجه','3342'],
 [6,'پرهام','یاقوتی','3316'],[6,'آراز','شعبانلویی','3308'],[6,'ابوالفضل','حمیدی','3302'],
 [6,'احسان','عزیز زاده','3247'],[6,'ارسام','خانعلیلو','3239'],[6,'امیر رضا','عبادی','3223'],
-/* هفتم (7) */
 [7,'بوالفضل','نادری','3628'],[7,'علی اکبر','کامرانی','3462'],[7,'علیرضا','سعیدی','3461'],
 [7,'طاها','روشن بین','3458'],[7,'آرین','قادری','3457'],[7,'بردیا','حسین پور','3456'],
 [7,'محمد حسین','عباسی','3451'],[7,'علی','صادق زاده','3450'],[7,'امیرعلی','پور مناف','3444'],
@@ -213,7 +210,6 @@ var SEED=[
 [7,'یونس','خدری','3268'],[7,'آرین','موسی زاده','3267'],[7,'امیرعباس','ساجد','3266'],
 [7,'علی','کریمی کوچمشکی','3265'],[7,'امیر عباس','کرامتی','3264'],[7,'مبین','آقازاده سوره','3216'],
 [7,'آراس','پالیده','3214'],
-/* هشتم (8) */
 [8,'مرتضی','طایفه حسنقلی','3627'],[8,'آرمان','صمدی قزلجه','3469'],[8,'متین','روشن روان','3468'],
 [8,'عبدالله','یوسف نیا','3467'],[8,'طاها','شرفخانی','3466'],[8,'ابوالفضل','کریمخانی','3465'],
 [8,'پویا','عطایی','3464'],[8,'محمد ساجد','زمانلو','3463'],[8,'امیر محمد','قلی زاده','3459'],
@@ -227,7 +223,6 @@ var SEED=[
 [8,'ایلیا','بهجتی','3375'],[8,'آراز','نظری','3374'],[8,'علیسان','افشاری','3365'],
 [8,'آیهان','سخاوت تمر','3324'],[8,'علی','حمامی','3283'],[8,'امیر عباس','افشاری عیان','3276'],
 [8,'امیرمحمد','اقبالخواه','3269'],[8,'یاسر','متدین','3263'],
-/* نهم (9) */
 [9,'عبدالوهاب','یوسف نیا','3562'],[9,'امیر حسین','باقر زاده','3561'],[9,'نویان','عیسی زاده','3560'],
 [9,'محمد یوسف','محمدی ریک آباد','3558'],[9,'علی رضا','اقبالجو قره قشلاقی','3557'],[9,'برهان','آقایی مغانجوقی','3556'],
 [9,'محمد','نشاطی','3471'],[9,'امیر عطا','حشمتی','3470'],[9,'امیر محمد','لک عیان','3460'],
@@ -244,18 +239,6 @@ var SEED=[
 [9,'آریا','طلایی','3279'],[9,'امیر علی','هنرجو','3277'],[9,'آرین','سامی','3270']
 ];
 
-/* بارگذاری داده‌ها */
-try{
-  var saved=localStorage.getItem(KEY);
-  if(saved){
-    var p=JSON.parse(saved);
-    for(var k in p)D[k]=p[k];
-  }else{
-    seedStudents();
-    saveSilent();
-  }
-}catch(e){console.warn(e)}
-
 function seedStudents(){
   if(D.students.length>0)return;
   SEED.forEach(function(r){
@@ -270,10 +253,78 @@ function seedStudents(){
     });
   });
 }
-function saveSilent(){
-  try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}
+
+/* ================== SUPABASE SYNC ================== */
+function updateOnlineBadge(){
+  var el=document.getElementById('onlineBadge');
+  if(!el)return;
+  el.textContent=online?'☁️ متصل به Supabase':'⚠️ آفلاین';
+  el.style.color=online?'var(--green)':'var(--red)';
 }
 
+async function loadFromSupabase(){
+  try{
+    var res=await supabase.from('app_state').select('data').eq('id','main').maybeSingle();
+    if(res.error)throw res.error;
+    if(res.data&&res.data.data){
+      var p=res.data.data;
+      for(var k in p)D[k]=p[k];
+      online=true;
+      updateOnlineBadge();
+      render();
+      toast('داده‌ها از Supabase بارگذاری شد.');
+      return true;
+    }
+    // اگه رکوردی نبود، داده‌های اولیه رو بساز
+    seedStudents();
+    await pushToSupabase();
+    online=true;
+    updateOnlineBadge();
+    render();
+    return false;
+  }catch(e){
+    console.warn('load error',e);
+    online=false;
+    updateOnlineBadge();
+    // fallback به localStorage
+    try{
+      var s=localStorage.getItem(KEY);
+      if(s){var p=JSON.parse(s);for(var k in p)D[k]=p[k];}
+    }catch(e2){}
+    render();
+    toast('اتصال به Supabase برقرار نشد؛ از حافظهٔ محلی استفاده شد.','err');
+    return false;
+  }
+}
+
+async function pushToSupabase(){
+  try{
+    var res=await supabase.from('app_state').upsert({
+      id:'main',
+      data:D,
+      updated_at:new Date().toISOString()
+    },{onConflict:'id'});
+    if(res.error)throw res.error;
+    online=true;
+    updateOnlineBadge();
+    return true;
+  }catch(e){
+    console.warn('push error',e);
+    online=false;
+    updateOnlineBadge();
+    return false;
+  }
+}
+
+function save(){
+  // ذخیره محلی برای سرعت
+  try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}
+  // ارسال به Supabase
+  pushToSupabase();
+  render();
+}
+
+/* ================== HELPERS ================== */
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})}
 function en(s){return String(s==null?'':s).replace(/[۰-۹]/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)}).replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)})}
@@ -314,11 +365,6 @@ function openModal(html){
 function closeModal(){$('modal').classList.remove('open')}
 $('modal').addEventListener('click',function(e){if(e.target.id==='modal')closeModal()});
 
-function save(){
-  try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){toast('ذخیره نشد!','err')}
-  render();
-}
-
 var tabs={home:'خانه',students:'دانش‌آموزان',teachers:'دبیران',pay:'مالی',att:'حضور و غیاب',grades:'نمرات',report:'گزارش‌ها',set:'تنظیمات'};
 
 function render(){
@@ -326,6 +372,7 @@ function render(){
   for(var k in tabs)n+='<button class="'+(k===tab?'on':'')+'" onclick="go(\''+k+'\')">'+tabs[k]+'</button>';
   $('nav').innerHTML=n;
   $('app').innerHTML=views[tab]();
+  updateOnlineBadge();
 }
 function go(t){tab=t;render();window.scrollTo(0,0)}
 
@@ -358,32 +405,6 @@ function list(){
 }
 
 var views={};
-  views.teachers=function(){
-  return '<div class="box"><h2>افزودن دبیر</h2><div class="row">'+
-    '<input id="tf" placeholder="نام"><input id="tl" placeholder="نام خانوادگی">'+
-    '<input id="tc" placeholder="کد ملی/پرسنلی">'+
-    '<input id="tph" placeholder="تلفن">'+
-    '<input id="tsub" placeholder="درس تخصصی">'+
-    '<input id="tdeg" placeholder="مدرک تحصیلی">'+
-    '<button onclick="addOneTeacher()">ثبت</button></div></div>'+
-    '<div class="box"><h2>ورود گروهی از اکسل</h2><div class="row">'+
-    '<input type="file" id="tfile" accept=".xlsx,.xls,.csv" onchange="importTeachers(this)">'+
-    '<button class="alt" onclick="sampleTeachers()">دانلود نمونه</button></div></div>'+
-    '<div class="box"><h2>لیست دبیران ('+faNum(D.teachers.length)+' نفر)</h2>'+
-    '<div class="row" style="margin-bottom:10px">'+
-    '<input value="'+esc(q)+'" placeholder="جستجو..." onchange="q=this.value;render()">'+
-    '<button onclick="exportTeachers()">خروجی اکسل</button></div>'+
-    table(['نام','کد','تلفن','درس','مدرک','عملیات'],
-      D.teachers.filter(function(t){
-        return (t.first+' '+t.last+' '+t.code+' '+t.phone+' '+t.subject).indexOf(q)>=0;
-      }).map(function(t){
-        return '<tr><td>'+esc(t.first+' '+t.last)+'</td><td>'+esc(t.code)+'</td>'+
-          '<td>'+esc(t.phone)+'</td><td>'+esc(t.subject)+'</td><td>'+esc(t.degree)+'</td>'+
-         '<td><button class="ghost" onclick="openTeacher(\''+t.id+'\')">📋</button> '+
-'<button class="ghost" onclick="editTeacher(\''+t.id+'\')">✏️ ویرایش</button> '+
-'<button class="del" onclick="delTeacher(\''+t.id+'\')">✕</button></td></tr>';
-      }))+'</div>';
-};
 
 views.home=function(){
   var inc=sum(D.pays.filter(function(p){return !p.void}).map(function(p){return p.amount}));
@@ -398,12 +419,13 @@ views.home=function(){
   }).join('');
   return '<div class="stats">'+
     '<div class="stat"><span>دانش‌آموزان</span><b>'+faNum(D.students.length)+'</b></div>'+
+    '<div class="stat"><span>دبیران</span><b>'+faNum(D.teachers.length)+'</b></div>'+
     '<div class="stat"><span>دریافتی</span><b>'+fa(inc)+'</b></div>'+
     '<div class="stat"><span>مانده مطالبات</span><b>'+fa(td)+'</b></div>'+
     '<div class="stat"><span>موجودی</span><b class="'+(inc-out<0?'neg':'pos')+'">'+fa(inc-out)+'</b></div>'+
     '<div class="stat"><span>حاضرین امروز</span><b>'+faNum(pt)+' / '+faNum(D.students.length)+'</b></div>'+
     '</div>'+
-    '<div class="box"><h2>پایه‌ها — '+t+'</h2><div class="arches">'+arch+'</div></div>'+
+    '<div class="box"><h2>پایه‌ها — '+t+' <span id="onlineBadge" style="font-size:.75rem;margin-inline-start:auto"></span></h2><div class="arches">'+arch+'</div></div>'+
     '<div class="box"><h2>اقساط سررسیدشده</h2>'+
     table(['دانش‌آموز','پایه','عنوان','مبلغ','سررسید','وضعیت'],
       D.installments.filter(function(i){return !i.paid&&en(i.dueDate)<=en(t)}).map(function(i){
@@ -436,10 +458,37 @@ views.students=function(){
           '<td>'+G[s.grade]+'</td><td>'+esc(s.code)+'</td><td>'+esc(s.phone)+'</td>'+
           '<td>'+fa(due(s))+'</td><td>'+fa(paid(s.id))+'</td>'+
           '<td class="'+(debt(s)>0?'neg':'pos')+'">'+fa(debt(s))+'</td>'+
-         '<td><button class="ghost" onclick="openStudent(\''+s.id+'\')">📋</button> '+
-'<button class="ghost" onclick="editStudent(\''+s.id+'\')">✏️ ویرایش</button> '+
-'<button class="ghost" onclick="disc(\''+s.id+'\')">٪</button> '+
-'<button class="del" onclick="delS(\''+s.id+'\')">✕</button></td></tr>';
+          '<td><button class="ghost" onclick="openStudent(\''+s.id+'\')">📋</button> '+
+          '<button class="ghost" onclick="editStudent(\''+s.id+'\')">✏️ ویرایش</button> '+
+          '<button class="ghost" onclick="disc(\''+s.id+'\')">٪</button> '+
+          '<button class="del" onclick="delS(\''+s.id+'\')">✕</button></td></tr>';
+      }))+'</div>';
+};
+
+views.teachers=function(){
+  return '<div class="box"><h2>افزودن دبیر</h2><div class="row">'+
+    '<input id="tf" placeholder="نام"><input id="tl" placeholder="نام خانوادگی">'+
+    '<input id="tc" placeholder="کد ملی/پرسنلی">'+
+    '<input id="tph" placeholder="تلفن">'+
+    '<input id="tsub" placeholder="درس تخصصی">'+
+    '<input id="tdeg" placeholder="مدرک تحصیلی">'+
+    '<button onclick="addOneTeacher()">ثبت</button></div></div>'+
+    '<div class="box"><h2>ورود گروهی از اکسل</h2><div class="row">'+
+    '<input type="file" id="tfile" accept=".xlsx,.xls,.csv" onchange="importTeachers(this)">'+
+    '<button class="alt" onclick="sampleTeachers()">دانلود نمونه</button></div></div>'+
+    '<div class="box"><h2>لیست دبیران ('+faNum(D.teachers.length)+' نفر)</h2>'+
+    '<div class="row" style="margin-bottom:10px">'+
+    '<input value="'+esc(q)+'" placeholder="جستجو..." onchange="q=this.value;render()">'+
+    '<button onclick="exportTeachers()">خروجی اکسل</button></div>'+
+    table(['نام','کد','تلفن','درس','مدرک','عملیات'],
+      D.teachers.filter(function(t){
+        return (t.first+' '+t.last+' '+t.code+' '+t.phone+' '+t.subject).indexOf(q)>=0;
+      }).map(function(t){
+        return '<tr><td>'+esc(t.first+' '+t.last)+'</td><td>'+esc(t.code)+'</td>'+
+          '<td>'+esc(t.phone)+'</td><td>'+esc(t.subject)+'</td><td>'+esc(t.degree)+'</td>'+
+          '<td><button class="ghost" onclick="openTeacher(\''+t.id+'\')">📋</button> '+
+          '<button class="ghost" onclick="editTeacher(\''+t.id+'\')">✏️ ویرایش</button> '+
+          '<button class="del" onclick="delTeacher(\''+t.id+'\')">✕</button></td></tr>';
       }))+'</div>';
 };
 
@@ -590,138 +639,8 @@ views.set=function(){
     '<input type="file" accept=".json" onchange="restore(this)" style="border:0;padding:0"></label>'+
     '<button class="del" onclick="resetAll()">پاک کردن همه داده‌ها</button></div></div>';
 };
-function addTeacherRecord(f,l,c,ph,sub,deg){
-  f=String(f||'').trim();l=String(l||'').trim();c=en(c).trim();
-  if(!f||!l)return false;
-  for(var i=0;i<D.teachers.length;i++){
-    var t=D.teachers[i];
-    if(c?t.code===c:(t.first===f&&t.last===l))return false;
-  }
-  D.teachers.push({id:uid(),first:f,last:l,code:c,phone:en(ph),subject:String(sub||'').trim(),degree:String(deg||'').trim()});
-  return true;
-}
-function addOneTeacher(){
-  var ok=addTeacherRecord($('tf').value,$('tl').value,$('tc').value,$('tph').value,$('tsub').value,$('tdeg').value);
-  if(ok){save();toast('دبیر ثبت شد.')}else toast('نام و نام خانوادگی لازم است یا تکراری است.','err');
-}
-async function importTeachers(el){
-  if(!el.files[0])return;
-  try{
-    var wb=XLSX.read(await el.files[0].arrayBuffer());
-    var ws=wb.Sheets[wb.SheetNames[0]];
-    var aoa=XLSX.utils.sheet_to_json(ws,{header:1,defval:'',raw:false});
 
-    // پیدا کردن ردیف سرستون با جستجوی انعطاف‌پذیر
-    var headRow=-1, head=null, idx={};
-    for(var i=0;i<aoa.length;i++){
-      var row=aoa[i].map(function(x){return String(x||'').trim()});
-      // نرمال‌سازی: حذف فاصله‌های اضافه و ی/ک عربی
-      var norm=row.map(function(x){return x.replace(/\s+/g,' ').replace(/ي/g,'ی').replace(/ك/g,'ک').trim()});
-      var hasFirst=norm.indexOf('نام')>=0;
-      var hasLast=norm.indexOf('نام خانوادگی')>=0||norm.indexOf('نام‌خانوادگی')>=0||norm.indexOf('فامیلی')>=0;
-      if(hasFirst&&hasLast){headRow=i;head=norm;break}
-    }
-    // اگه سرستون پیدا نشد، فرض کن ردیف اول داده‌هاست و ستون‌ها: نام، نام خانوادگی، کد، تلفن، درس، مدرک
-    if(headRow<0){
-      head=['نام','نام خانوادگی','کد','تلفن','درس','مدرک'];
-      headRow=-1;
-      idx={ 'نام':0, 'نام خانوادگی':1, 'کد':2, 'تلفن':3, 'درس':4, 'مدرک':5 };
-    }else{
-      head.forEach(function(h,i){idx[h]=i});
-    }
-
-    function pick(names){
-      for(var n=0;n<names.length;n++){
-        if(idx[names[n]]!=null)return idx[names[n]];
-      }
-      return -1;
-    }
-
-    var iFirst=pick(['نام','نام دبیر','first']);
-    var iLast=pick(['نام خانوادگی','نام‌خانوادگی','فامیلی','last']);
-    var iCode=pick(['کد','کد ملی','کد پرسنلی','کد شناسایی','code']);
-    var iPhone=pick(['تلفن','تماس همراه','تلفن همراه','تلفن ولی','موبایل','phone']);
-    var iSub=pick(['درس','درس تخصصی','رشته','ماده','subject']);
-    var iDeg=pick(['مدرک','مدرک تحصیلی','تحصیلات','degree']);
-
-    if(iFirst<0||iLast<0)throw new Error('ستون نام یا نام خانوادگی پیدا نشد');
-
-    var n=0,skip=0;
-    for(var r=headRow+1;r<aoa.length;r++){
-      var row=aoa[r];
-      if(!row)continue;
-      var f=row[iFirst],l=row[iLast];
-      if(!String(f||'').trim()&&!String(l||'').trim()){skip++;continue}
-      var c=iCode>=0?row[iCode]:'';
-      var ph=iPhone>=0?row[iPhone]:'';
-      var sub=iSub>=0?row[iSub]:'';
-      var deg=iDeg>=0?row[iDeg]:'';
-      if(addTeacherRecord(f,l,c,ph,sub,deg))n++;else skip++;
-    }
-    if(n===0)throw new Error('هیچ دبیری اضافه نشد (ستون‌ها را بررسی کن)');
-    save();
-    toast(n+' دبیر اضافه شد؛ '+skip+' ردیف خالی/تکراری/ناقص.');
-  }catch(e){toast('فایل خوانده نشد: '+e.message,'err')}
-  el.value='';
-}
-function tRows(a){
-  return [['نام','نام خانوادگی','کد','تلفن','درس','مدرک']].concat(a.map(function(t){
-    return [t.first,t.last,t.code,t.phone,t.subject,t.degree];
-  }));
-}
-function sampleTeachers(){xl('namune-teachers.xlsx',{'دبیران':[
-  ['نام','نام خانوادگی','کد','تلفن','درس','مدرک'],
-  ['محمد','رضایی','1001','09120000000','ریاضی','کارشناسی ارشد']
-]})}
-function exportTeachers(){xl('teachers.xlsx',{'دبیران':tRows(D.teachers)})}
-function delTeacher(id){
-  if(!confirm('حذف شود؟'))return;
-  D.teachers=D.teachers.filter(function(t){return t.id!==id});
-  save();toast('حذف شد.');
-}
-  function editTeacher(id){
-  var t=null;
-  for(var i=0;i<D.teachers.length;i++)if(D.teachers[i].id===id)t=D.teachers[i];
-  if(!t)return;
-  openModal(
-    '<h3>ویرایش دبیر</h3>'+
-    '<div style="display:grid;gap:8px">'+
-    '<label>نام: <input id="etf" value="'+esc(t.first)+'" style="width:100%"></label>'+
-    '<label>نام خانوادگی: <input id="etl" value="'+esc(t.last)+'" style="width:100%"></label>'+
-    '<label>کد: <input id="etc" value="'+esc(t.code)+'" style="width:100%"></label>'+
-    '<label>تلفن: <input id="etph" value="'+esc(t.phone)+'" style="width:100%"></label>'+
-    '<label>درس: <input id="etsub" value="'+esc(t.subject)+'" style="width:100%"></label>'+
-    '<label>مدرک: <input id="etdeg" value="'+esc(t.degree)+'" style="width:100%"></label>'+
-    '</div>'+
-    '<div class="row" style="margin-top:14px">'+
-    '<button onclick="saveTeacherEdit(\''+t.id+'\')">ذخیره</button>'+
-    '<button class="ghost" onclick="closeModal()">انصراف</button></div>'
-  );
-}
-function saveTeacherEdit(id){
-  var t=null;
-  for(var i=0;i<D.teachers.length;i++)if(D.teachers[i].id===id)t=D.teachers[i];
-  if(!t)return;
-  var f=$('etf').value.trim(),l=$('etl').value.trim();
-  if(!f||!l)return toast('نام و نام خانوادگی لازم است.','err');
-  t.first=f;t.last=l;t.code=en($('etc').value).trim();
-  t.phone=en($('etph').value).trim();
-  t.subject=$('etsub').value.trim();
-  t.degree=$('etdeg').value.trim();
-  closeModal();save();toast('ویرایش شد.');
-}
-function openTeacher(id){
-  var t=null;
-  for(var i=0;i<D.teachers.length;i++)if(D.teachers[i].id===id)t=D.teachers[i];
-  if(!t)return;
-  openModal('<h3>'+esc(t.first+' '+t.last)+'</h3>'+
-    '<div style="font-size:.9rem;color:var(--mute);line-height:2">'+
-    'کد: '+esc(t.code||'—')+'<br>'+
-    'تلفن: '+esc(t.phone||'—')+'<br>'+
-    'درس: '+esc(t.subject||'—')+'<br>'+
-    'مدرک: '+esc(t.degree||'—')+'</div>'+
-    '<div class="row" style="margin-top:14px"><button class="ghost" onclick="closeModal()">بستن</button></div>');
-}
+/* ================== ACTIONS ================== */
 function addStudentRecord(g,f,l,c,ph,ds){
   f=String(f||'').trim();l=String(l||'').trim();c=en(c).trim();
   if(!f||!l)return false;
@@ -814,7 +733,7 @@ function delS(id){
   D.grades=D.grades.filter(function(g){return g.sid!==id});
   save();toast('حذف شد.');
 }
-  function editStudent(id){
+function editStudent(id){
   var s=getStudent(id);if(!s)return;
   openModal(
     '<h3>ویرایش دانش‌آموز</h3>'+
@@ -981,9 +900,8 @@ async function restore(el){
   try{
     var x=JSON.parse(await el.files[0].text());
     if(!Array.isArray(x.students)||!Array.isArray(x.pays)||!Array.isArray(x.costs)||!Array.isArray(x.fees))
-  throw new Error('ساختار نامعتبر');
-if(!Array.isArray(x.teachers))x.teachers=[];
       throw new Error('ساختار نامعتبر');
+    if(!Array.isArray(x.teachers))x.teachers=[];
     if(!confirm('اطلاعات فعلی جایگزین شود؟'))return;
     D=x;
     if(D.fees.length!==G.length)D.fees=G.map(function(_,i){return D.fees[i]||0});
@@ -997,9 +915,130 @@ function resetAll(){
   D={students:[],teachers:[],pays:[],costs:[],installments:[],attendance:[],grades:[],fees:G.map(function(){return 0}),seq:1000,settings:{school:'دبیرستان پسرانه سروش',year:'۱۴۰۴-۱۴۰۵'},terms:[{id:'t1',name:'نوبت اول'},{id:'t2',name:'نوبت دوم'}]};
   save();toast('پاک شد.');
 }
+
+/* ================== TEACHERS ================== */
+function addTeacherRecord(f,l,c,ph,sub,deg){
+  f=String(f||'').trim();l=String(l||'').trim();c=en(c).trim();
+  if(!f||!l)return false;
+  for(var i=0;i<D.teachers.length;i++){
+    var t=D.teachers[i];
+    if(c?t.code===c:(t.first===f&&t.last===l))return false;
+  }
+  D.teachers.push({id:uid(),first:f,last:l,code:c,phone:en(ph),subject:String(sub||'').trim(),degree:String(deg||'').trim()});
+  return true;
+}
+function addOneTeacher(){
+  var ok=addTeacherRecord($('tf').value,$('tl').value,$('tc').value,$('tph').value,$('tsub').value,$('tdeg').value);
+  if(ok){save();toast('دبیر ثبت شد.')}else toast('نام و نام خانوادگی لازم است یا تکراری است.','err');
+}
+async function importTeachers(el){
+  if(!el.files[0])return;
+  try{
+    var wb=XLSX.read(await el.files[0].arrayBuffer());
+    var ws=wb.Sheets[wb.SheetNames[0]];
+    var aoa=XLSX.utils.sheet_to_json(ws,{header:1,defval:'',raw:false});
+    var headRow=-1, head=null, idx={};
+    for(var i=0;i<aoa.length;i++){
+      var row=aoa[i].map(function(x){return String(x||'').trim()});
+      var norm=row.map(function(x){return x.replace(/\s+/g,' ').replace(/ي/g,'ی').replace(/ك/g,'ک').trim()});
+      var hasFirst=norm.indexOf('نام')>=0;
+      var hasLast=norm.indexOf('نام خانوادگی')>=0||norm.indexOf('نام‌خانوادگی')>=0||norm.indexOf('فامیلی')>=0;
+      if(hasFirst&&hasLast){headRow=i;head=norm;break}
+    }
+    if(headRow<0){
+      head=['نام','نام خانوادگی','کد','تلفن','درس','مدرک'];
+      headRow=-1;
+      idx={'نام':0,'نام خانوادگی':1,'کد':2,'تلفن':3,'درس':4,'مدرک':5};
+    }else{
+      head.forEach(function(h,i){idx[h]=i});
+    }
+    function pick(names){for(var n=0;n<names.length;n++){if(idx[names[n]]!=null)return idx[names[n]]}return -1}
+    var iFirst=pick(['نام','نام دبیر','first']);
+    var iLast=pick(['نام خانوادگی','نام‌خانوادگی','فامیلی','last']);
+    var iCode=pick(['کد','کد ملی','کد پرسنلی','کد شناسایی','code']);
+    var iPhone=pick(['تلفن','تماس همراه','تلفن همراه','تلفن ولی','موبایل','phone']);
+    var iSub=pick(['درس','درس تخصصی','رشته','ماده','subject']);
+    var iDeg=pick(['مدرک','مدرک تحصیلی','تحصیلات','degree']);
+    if(iFirst<0||iLast<0)throw new Error('ستون نام یا نام خانوادگی پیدا نشد');
+    var n=0,skip=0;
+    for(var r=headRow+1;r<aoa.length;r++){
+      var row=aoa[r];
+      if(!row)continue;
+      var f=row[iFirst],l=row[iLast];
+      if(!String(f||'').trim()&&!String(l||'').trim()){skip++;continue}
+      var c=iCode>=0?row[iCode]:'',ph=iPhone>=0?row[iPhone]:'',sub=iSub>=0?row[iSub]:'',deg=iDeg>=0?row[iDeg]:'';
+      if(addTeacherRecord(f,l,c,ph,sub,deg))n++;else skip++;
+    }
+    if(n===0)throw new Error('هیچ دبیری اضافه نشد');
+    save();
+    toast(n+' دبیر اضافه شد؛ '+skip+' ردیف خالی/تکراری/ناقص.');
+  }catch(e){toast('فایل خوانده نشد: '+e.message,'err')}
+  el.value='';
+}
+function tRows(a){
+  return [['نام','نام خانوادگی','کد','تلفن','درس','مدرک']].concat(a.map(function(t){
+    return [t.first,t.last,t.code,t.phone,t.subject,t.degree];
+  }));
+}
+function sampleTeachers(){xl('namune-teachers.xlsx',{'دبیران':[
+  ['نام','نام خانوادگی','کد','تلفن','درس','مدرک'],
+  ['محمد','رضایی','1001','09120000000','ریاضی','کارشناسی ارشد']
+]})}
+function exportTeachers(){xl('teachers.xlsx',{'دبیران':tRows(D.teachers)})}
+function delTeacher(id){
+  if(!confirm('حذف شود؟'))return;
+  D.teachers=D.teachers.filter(function(t){return t.id!==id});
+  save();toast('حذف شد.');
+}
+function editTeacher(id){
+  var t=null;
+  for(var i=0;i<D.teachers.length;i++)if(D.teachers[i].id===id)t=D.teachers[i];
+  if(!t)return;
+  openModal(
+    '<h3>ویرایش دبیر</h3>'+
+    '<div style="display:grid;gap:8px">'+
+    '<label>نام: <input id="etf" value="'+esc(t.first)+'" style="width:100%"></label>'+
+    '<label>نام خانوادگی: <input id="etl" value="'+esc(t.last)+'" style="width:100%"></label>'+
+    '<label>کد: <input id="etc" value="'+esc(t.code)+'" style="width:100%"></label>'+
+    '<label>تلفن: <input id="etph" value="'+esc(t.phone)+'" style="width:100%"></label>'+
+    '<label>درس: <input id="etsub" value="'+esc(t.subject)+'" style="width:100%"></label>'+
+    '<label>مدرک: <input id="etdeg" value="'+esc(t.degree)+'" style="width:100%"></label>'+
+    '</div>'+
+    '<div class="row" style="margin-top:14px">'+
+    '<button onclick="saveTeacherEdit(\''+t.id+'\')">ذخیره</button>'+
+    '<button class="ghost" onclick="closeModal()">انصراف</button></div>'
+  );
+}
+function saveTeacherEdit(id){
+  var t=null;
+  for(var i=0;i<D.teachers.length;i++)if(D.teachers[i].id===id)t=D.teachers[i];
+  if(!t)return;
+  var f=$('etf').value.trim(),l=$('etl').value.trim();
+  if(!f||!l)return toast('نام و نام خانوادگی لازم است.','err');
+  t.first=f;t.last=l;t.code=en($('etc').value).trim();
+  t.phone=en($('etph').value).trim();
+  t.subject=$('etsub').value.trim();
+  t.degree=$('etdeg').value.trim();
+  closeModal();save();toast('ویرایش شد.');
+}
+function openTeacher(id){
+  var t=null;
+  for(var i=0;i<D.teachers.length;i++)if(D.teachers[i].id===id)t=D.teachers[i];
+  if(!t)return;
+  openModal('<h3>'+esc(t.first+' '+t.last)+'</h3>'+
+    '<div style="font-size:.9rem;color:var(--mute);line-height:2">'+
+    'کد: '+esc(t.code||'—')+'<br>'+
+    'تلفن: '+esc(t.phone||'—')+'<br>'+
+    'درس: '+esc(t.subject||'—')+'<br>'+
+    'مدرک: '+esc(t.degree||'—')+'</div>'+
+    '<div class="row" style="margin-top:14px"><button class="ghost" onclick="closeModal()">بستن</button></div>');
+}
+
 window.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal()});
 
+/* ================== START ================== */
 render();
+loadFromSupabase();
 </script>
 </body>
 </html>
