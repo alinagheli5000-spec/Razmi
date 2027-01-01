@@ -520,7 +520,7 @@ function render(){
 
 function tabsForRole(role){
   if(role==='admin'){
-    return {home:'خانه',students:'دانش‌آموزان',teachers:'دبیران',pay:'مالی',att:'حضور و غیاب',grades:'نمرات',report:'گزارش‌ها',set:'تنظیمات'};
+    return {home:'خانه',students:'دانش‌آموزان',teachers:'دبیران',pay:'مالی',grades:'نمرات',reportcard:'صدور کارنامه',report:'گزارش‌ها',set:'تنظیمات'};
   }
   if(role==='teacher'){
     return {home:'خانه',att:'حضور و غیاب',grades:'نمرات',students:'دانش‌آموزان'};
@@ -846,7 +846,118 @@ views.grades=function(){
           '<td><button class="del" onclick="delGrade(\''+g.id+'\')">✕</button></td></tr>';
       }))+'</div>';
 };
+views.reportcard=function(){
+  var term=D.currentTerm||D.terms[0].id;
+  return '<div class="box"><h2>صدور کارنامه</h2>'+
+    '<div class="row">'+
+    '<select id="rcS" onchange="rcPreview()">'+
+    '<option value="">— انتخاب دانش‌آموز —</option>'+
+    D.students.map(function(s){return '<option value="'+s.id+'">'+esc(s.first+' '+s.last)+' ('+G[s.grade]+')</option>'}).join('')+
+    '</select>'+
+    '<select id="rcT" onchange="rcPreview()">'+
+    D.terms.map(function(t){return '<option value="'+t.id+'" '+(t.id===term?'selected':'')+'>'+esc(t.name)+'</option>'}).join('')+
+    '</select>'+
+    '<button class="alt" onclick="rcPrint()">🖨 چاپ کارنامه</button>'+
+    '<button onclick="rcPrintAll()">چاپ کارنامه همهٔ دانش‌آموزان</button>'+
+    '</div></div>'+
+    '<div class="box" id="rcOut"><div class="empty">دانش‌آموز و نوبت را انتخاب کن.</div></div>';
+};
 
+function rcPreview(){
+  var sid=$('rcS').value,tid=$('rcT').value;
+  if(!sid){$('rcOut').innerHTML='<div class="empty">دانش‌آموز را انتخاب کن.</div>';return}
+  var s=getStudent(sid);if(!s)return;
+  var gs=D.grades.filter(function(g){return g.sid===sid&&g.term===tid});
+  var t=D.terms.filter(function(x){return x.id===tid})[0];
+  var avg=gs.length?sum(gs.map(function(g){return g.value}))/gs.length:0;
+  var pass=gs.filter(function(g){return g.value>=10}).length;
+  var fail=gs.length-pass;
+  $('rcOut').innerHTML='<h2>پیش‌نمایش کارنامه</h2>'+
+    '<div style="background:var(--soft);border-radius:14px;padding:18px;margin-top:10px">'+
+    '<div style="text-align:center;margin-bottom:12px">'+
+    '<div style="font-weight:900;font-size:1.2rem">'+esc(D.settings.school)+'</div>'+
+    '<div style="font-size:.85rem;color:var(--mute)">کارنامه '+esc(t?t.name:'')+' — سال تحصیلی '+esc(D.settings.year)+'</div>'+
+    '</div>'+
+    '<div style="display:flex;flex-wrap:wrap;gap:14px;font-size:.9rem;margin-bottom:12px">'+
+    '<span><b>دانش‌آموز:</b> '+esc(s.first+' '+s.last)+'</span>'+
+    '<span><b>پایه:</b> '+G[s.grade]+'</span>'+
+    '<span><b>کد:</b> '+esc(s.code||'—')+'</span>'+
+    '</div>'+
+    table(['درس','نمره','وضعیت'],gs.map(function(g){
+      return '<tr><td>'+esc(g.subject)+'</td>'+
+        '<td class="'+(g.value<10?'neg':'')+'">'+faNum(g.value)+'</td>'+
+        '<td>'+(g.value>=10?'<span class="badge green">قبول</span>':'<span class="badge red">مردود</span>')+'</td></tr>';
+    }))+
+    '<div style="display:flex;flex-wrap:wrap;gap:16px;margin-top:14px;font-size:.9rem">'+
+    '<span><b>معدل:</b> '+faNum(avg.toFixed(2))+'</span>'+
+    '<span><b>تعداد دروس:</b> '+faNum(gs.length)+'</span>'+
+    '<span><b>قبول:</b> '+faNum(pass)+'</span>'+
+    '<span><b>مردود:</b> '+faNum(fail)+'</span>'+
+    '</div>'+
+    '<div style="margin-top:14px;font-size:.85rem;color:var(--mute)">تاریخ صدور: '+today()+'</div>'+
+    '</div>';
+}
+
+function rcPrint(){
+  var sid=$('rcS').value,tid=$('rcT').value;
+  if(!sid)return toast('دانش‌آموز را انتخاب کن.','err');
+  rcBuildPrint(sid,tid);
+}
+
+function rcBuildPrint(sid,tid){
+  var s=getStudent(sid);if(!s)return;
+  var gs=D.grades.filter(function(g){return g.sid===sid&&g.term===tid});
+  var t=D.terms.filter(function(x){return x.id===tid})[0];
+  var avg=gs.length?sum(gs.map(function(g){return g.value}))/gs.length:0;
+  var pass=gs.filter(function(g){return g.value>=10}).length;
+  var fail=gs.length-pass;
+  $('receipt').innerHTML=
+    '<div style="text-align:center;margin-bottom:14px">'+
+    '<h2 style="margin:0">'+esc(D.settings.school)+'</h2>'+
+    '<div style="font-size:13px">کارنامه '+esc(t?t.name:'')+' — سال تحصیلی '+esc(D.settings.year)+'</div>'+
+    '</div>'+
+    '<table style="margin-bottom:12px">'+
+    '<tr><th>دانش‌آموز</th><td>'+esc(s.first+' '+s.last)+'</td><th>پایه</th><td>'+G[s.grade]+'</td></tr>'+
+    '<tr><th>کد</th><td>'+esc(s.code||'—')+'</td><th>تاریخ صدور</th><td>'+today()+'</td></tr>'+
+    '</table>'+
+    '<table><thead><tr><th>درس</th><th>نمره</th><th>وضعیت</th></tr></thead><tbody>'+
+    gs.map(function(g){
+      return '<tr><td>'+esc(g.subject)+'</td><td>'+faNum(g.value)+'</td><td>'+(g.value>=10?'قبول':'مردود')+'</td></tr>';
+    }).join('')+
+    '</tbody></table>'+
+    '<table style="margin-top:12px">'+
+    '<tr><th>معدل</th><td>'+faNum(avg.toFixed(2))+'</td><th>تعداد دروس</th><td>'+faNum(gs.length)+'</td><th>قبول</th><td>'+faNum(pass)+'</td><th>مردود</th><td>'+faNum(fail)+'</td></tr>'+
+    '</table>'+
+    '<p style="margin-top:40px">مهر و امضا: ................................</p>';
+  setTimeout(function(){window.print()},50);
+}
+
+function rcPrintAll(){
+  var tid=$('rcT').value;
+  var sts=D.students.filter(function(s){
+    return D.grades.some(function(g){return g.sid===s.id&&g.term===tid});
+  });
+  if(!sts.length)return toast('هیچ نمره‌ای برای این نوبت ثبت نشده.','err');
+  if(!confirm('کارنامهٔ '+sts.length+' دانش‌آموز چاپ شود؟'))return;
+  // ساخت یک صفحهٔ چاپی چندکارنامه‌ای
+  var html='';
+  sts.forEach(function(s,idx){
+    var gs=D.grades.filter(function(g){return g.sid===s.id&&g.term===tid});
+    var t=D.terms.filter(function(x){return x.id===tid})[0];
+    var avg=gs.length?sum(gs.map(function(g){return g.value}))/gs.length:0;
+    html+='<div style="page-break-after:always;padding:20px;border:2px solid #000;margin-bottom:20px">'+
+      '<div style="text-align:center;margin-bottom:10px"><b>'+esc(D.settings.school)+'</b><br>'+
+      '<span style="font-size:12px">کارنامه '+esc(t?t.name:'')+' — '+esc(D.settings.year)+'</span></div>'+
+      '<table style="margin-bottom:8px"><tr><th>دانش‌آموز</th><td>'+esc(s.first+' '+s.last)+'</td><th>پایه</th><td>'+G[s.grade]+'</td></tr></table>'+
+      '<table><thead><tr><th>درس</th><th>نمره</th><th>وضعیت</th></tr></thead><tbody>'+
+      gs.map(function(g){return '<tr><td>'+esc(g.subject)+'</td><td>'+faNum(g.value)+'</td><td>'+(g.value>=10?'قبول':'مردود')+'</td></tr>'}).join('')+
+      '</tbody></table>'+
+      '<p style="margin-top:8px"><b>معدل: '+faNum(avg.toFixed(2))+'</b></p>'+
+      '<p style="margin-top:30px">مهر و امضا: ................................</p></div>';
+  });
+  $('receipt').innerHTML=html;
+  setTimeout(function(){window.print()},50);
+}
 views.report=function(){
   var month={};
   function add(d,k,v){var m=monthKey(d);if(!month[m])month[m]={i:0,o:0};month[m][k]+=v}
