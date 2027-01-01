@@ -63,6 +63,32 @@ th{background:var(--soft);font-weight:700;font-size:.82rem;color:var(--mute)}
 .modal .sheet{background:var(--card);border-radius:18px;padding:20px;width:min(620px,100%);max-height:90vh;overflow:auto}
 .modal h3{margin:0 0 12px;font-weight:800}
 .modal .close{float:left;background:transparent;color:var(--mute);font-size:1.3rem;padding:0 6px}
+  /* ---- Login ---- */
+#loginScreen{position:fixed;inset:0;background:linear-gradient(135deg,var(--lapis),var(--teal));display:none;align-items:center;justify-content:center;padding:20px;z-index:300;overflow:auto}
+#loginScreen.show{display:flex}
+#loginScreen .login-box{background:var(--card);border-radius:22px;padding:28px;width:min(460px,100%);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+#loginScreen h1{margin:0 0 4px;font-size:1.9rem;font-weight:900;text-align:center;color:var(--lapis)}
+#loginScreen .sub{text-align:center;color:var(--mute);font-size:.88rem;margin-bottom:22px}
+.role-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px}
+.role-card{background:var(--soft);border:2px solid var(--line);border-radius:14px;padding:16px 8px;text-align:center;cursor:pointer;transition:.18s}
+.role-card:hover{border-color:var(--teal);transform:translateY(-2px)}
+.role-card.sel{border-color:var(--teal);background:rgba(15,139,141,.1);box-shadow:0 0 0 3px rgba(15,139,141,.15)}
+.role-card .ico{font-size:1.8rem;display:block;margin-bottom:4px}
+.role-card b{display:block;font-size:.9rem}
+.role-card small{font-size:.7rem;color:var(--mute)}
+#loginForm{display:none}
+#loginForm.show{display:block}
+#loginForm label{display:block;font-size:.82rem;color:var(--mute);margin-bottom:4px;margin-top:10px}
+#loginForm input{width:100%;padding:10px 12px;font-size:1rem}
+#loginForm button{width:100%;padding:11px;margin-top:16px;font-size:1rem;font-weight:700}
+#loginErr{color:var(--red);font-size:.85rem;text-align:center;min-height:1.4em;margin-top:8px}
+.login-back{background:transparent;color:var(--mute);border:0;padding:6px;font-size:.82rem;margin-top:6px;cursor:pointer}
+.login-back:hover{color:var(--ink)}
+.role-badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:.72rem;font-weight:700;margin-inline-start:6px}
+.role-badge.admin{background:rgba(194,59,75,.15);color:var(--red)}
+.role-badge.teacher{background:rgba(31,51,122,.15);color:var(--lapis)}
+.role-badge.student{background:rgba(15,139,141,.15);color:var(--teal)}
+@media(prefers-color-scheme:dark){.role-badge.teacher{color:#8ab4ff}}
 #receipt{display:none}
 @media print{
 body{background:#fff}
@@ -89,6 +115,41 @@ main{padding:12px 10px 60px}
   <p>دبیرستان پسرانه — از پیش‌دبستانی تا پایه نهم</p>
   <nav id="nav"></nav>
 </header>
+  <div id="loginScreen">
+  <div class="login-box">
+    <h1>مدرسه سروش</h1>
+    <div class="sub">دبیرستان پسرانه — سامانه مدیریت</div>
+
+    <div class="role-cards" id="roleCards">
+      <div class="role-card" data-role="admin" onclick="pickRole('admin')">
+        <span class="ico">👨‍💼</span>
+        <b>مدیر</b>
+        <small>دسترسی کامل</small>
+      </div>
+      <div class="role-card" data-role="teacher" onclick="pickRole('teacher')">
+        <span class="ico">👨‍🏫</span>
+        <b>استاد</b>
+        <small>نمرات و حضور</small>
+      </div>
+      <div class="role-card" data-role="student" onclick="pickRole('student')">
+        <span class="ico">🎓</span>
+        <b>دانش‌آموز</b>
+        <small>مشاهده کارنامه</small>
+      </div>
+    </div>
+
+    <div id="loginForm">
+      <div style="font-size:.9rem;font-weight:700;text-align:center;margin-bottom:6px" id="loginRoleTitle"></div>
+      <label>نام کاربری</label>
+      <input id="loginUser" placeholder="نام کاربری" autocomplete="username">
+      <label>رمز عبور</label>
+      <input id="loginPass" type="password" placeholder="رمز عبور" autocomplete="current-password">
+      <button onclick="doLogin()">ورود</button>
+      <div id="loginErr"></div>
+      <button class="login-back" onclick="backToRoles()">← بازگشت به انتخاب نقش</button>
+    </div>
+  </div>
+</div>
 <main id="app"></main>
 <div id="receipt"></div>
 <div id="toast"></div>
@@ -101,8 +162,78 @@ var supabase=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
 var G=['پیش‌دبستانی','اول','دوم','سوم','چهارم','پنجم','ششم','هفتم','هشتم','نهم'];
 var KEY='soroush-v2';
-var D={students:[],teachers:[],pays:[],costs:[],installments:[],attendance:[],grades:[],fees:G.map(function(){return 0}),seq:1000,settings:{school:'دبیرستان پسرانه سروش',year:'۱۴۰۴-۱۴۰۵'},terms:[{id:'t1',name:'نوبت اول'},{id:'t2',name:'نوبت دوم'}],services:[],invoices:[],checks:[],accounts:[],cashTransactions:[]};
+var D={students:[],teachers:[],pays:[],costs:[],installments:[],attendance:[],grades:[],fees:G.map(function(){return 0}),seq:1000,settings:{school:'دبیرستان پسرانه سروش',year:'۱۴۰۴-۱۴۰۵'},terms:[{id:'t1',name:'نوبت اول'},{id:'t2',name:'نوبت دوم'}],services:[],invoices:[],checks:[],accounts:[],cashTransactions:[],users:[]};
 var tab='home',grade='',q='',sortBy='name',sortDir=1,filterDebt='';
+  /* ========== USERS & AUTH ========== */
+var DEFAULT_USERS=[
+  {username:'Razmi1342@gmail.com',password:'13421342',role:'admin',name:'مدیر مدرسه'},
+  {username:'teacher',password:'teacher123',role:'teacher',name:'استاد نمونه'},
+  {username:'student',password:'student123',role:'student',name:'دانش‌آموز نمونه'}
+];
+var currentUser=null;
+var selectedRole='';
+
+function getUsers(){
+  if(!Array.isArray(D.users)||!D.users.length){
+    D.users=JSON.parse(JSON.stringify(DEFAULT_USERS));
+  }
+  return D.users;
+}
+function pickRole(role){
+  selectedRole=role;
+  document.querySelectorAll('.role-card').forEach(function(c){
+    c.classList.toggle('sel',c.dataset.role===role);
+  });
+  var titles={admin:'ورود مدیر',teacher:'ورود استاد',student:'ورود دانش‌آموز'};
+  document.getElementById('loginRoleTitle').textContent=titles[role]||'ورود';
+  document.getElementById('loginForm').classList.add('show');
+  document.getElementById('loginErr').textContent='';
+  document.getElementById('loginUser').value='';
+  document.getElementById('loginPass').value='';
+  setTimeout(function(){document.getElementById('loginUser').focus()},50);
+}
+function backToRoles(){
+  selectedRole='';
+  document.querySelectorAll('.role-card').forEach(function(c){c.classList.remove('sel')});
+  document.getElementById('loginForm').classList.remove('show');
+}
+function doLogin(){
+  var u=document.getElementById('loginUser').value.trim();
+  var p=document.getElementById('loginPass').value;
+  var err=document.getElementById('loginErr');
+  if(!u||!p){err.textContent='نام کاربری و رمز را وارد کن.';return}
+  var users=getUsers();
+  var found=users.filter(function(x){
+    return x.username===u&&x.password===p&&x.role===selectedRole&&x.active!==false;
+  })[0];
+  if(!found){
+    err.textContent='نام کاربری یا رمز نادرست است.';
+    return;
+  }
+  currentUser=found;
+  sessionStorage.setItem('soroush-user',JSON.stringify(found));
+  hideLogin();
+  render();
+  toast('خوش آمدی، '+found.name);
+}
+function hideLogin(){
+  document.getElementById('loginScreen').classList.remove('show');
+  document.getElementById('loginScreen').style.display='none';
+}
+function showLogin(){
+  document.getElementById('loginScreen').classList.add('show');
+  document.getElementById('loginScreen').style.display='flex';
+  backToRoles();
+}
+function logout(){
+  currentUser=null;
+  sessionStorage.removeItem('soroush-user');
+  showLogin();
+}
+function currentRole(){return currentUser?currentUser.role:null}
+function isAdmin(){return currentRole()==='admin'}
+function isTeacher(){return currentRole()==='teacher'}
+function isStudent(){return currentRole()==='student'}
 var online=false;
 
 var SEED=[
@@ -264,9 +395,9 @@ async function loadFromSupabase(){
       var p=res.data.data;
       for(var k in p)D[k]=p[k];
       // اطمینان از آرایه‌های جدید
-      ['teachers','services','invoices','checks','accounts','cashTransactions'].forEach(function(k){
-        if(!Array.isArray(D[k]))D[k]=[];
-      });
+      ['teachers','services','invoices','checks','accounts','cashTransactions','users'].forEach(function(k){
+  if(!Array.isArray(D[k]))D[k]=[];
+});
       online=true;updateOnlineBadge();render();
       toast('داده‌ها از Supabase بارگذاری شد.');
       return true;
@@ -374,11 +505,28 @@ $('modal').addEventListener('click',function(e){if(e.target.id==='modal')closeMo
 var tabs={home:'خانه',students:'دانش‌آموزان',teachers:'دبیران',pay:'مالی',att:'حضور و غیاب',grades:'نمرات',report:'گزارش‌ها',set:'تنظیمات'};
 
 function render(){
+  if(!currentUser){return}
+  var allowed=tabsForRole(currentUser.role);
   var n='';
-  for(var k in tabs)n+='<button class="'+(k===tab?'on':'')+'" onclick="go(\''+k+'\')">'+tabs[k]+'</button>';
-  $('nav').innerHTML=n;
+  for(var k in allowed)n+='<button class="'+(k===tab?'on':'')+'" onclick="go(\''+k+'\')">'+allowed[k]+'</button>';
+  var roleLabel={admin:'مدیر',teacher:'استاد',student:'دانش‌آموز'}[currentUser.role]||'';
+  n+='<button onclick="logout()" title="خروج" style="background:rgba(194,59,75,.25)">⏻ خروج</button>';
+  $('nav').innerHTML=n+'<div style="width:100%;text-align:center;color:#fff;font-size:.78rem;padding-top:6px;opacity:.85">'+esc(currentUser.name)+' <span class="role-badge '+currentUser.role+'">'+roleLabel+'</span></div>';
+  // اگر تب فعلی برای این نقش مجاز نیست، برو به اولین تب مجاز
+  if(!allowed[tab]){tab=Object.keys(allowed)[0]}
   $('app').innerHTML=views[tab]();
   updateOnlineBadge();
+}
+
+function tabsForRole(role){
+  if(role==='admin'){
+    return {home:'خانه',students:'دانش‌آموزان',teachers:'دبیران',pay:'مالی',att:'حضور و غیاب',grades:'نمرات',report:'گزارش‌ها',set:'تنظیمات'};
+  }
+  if(role==='teacher'){
+    return {home:'خانه',att:'حضور و غیاب',grades:'نمرات',students:'دانش‌آموزان'};
+  }
+  // دانش‌آموز
+  return {home:'خانه',grades:'نمرات'};
 }
 function go(t){tab=t;render();window.scrollTo(0,0)}
 
@@ -1111,8 +1259,23 @@ function resetAll(){
 
 /* ========== INIT ========== */
 window.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal()});
-render();
-loadFromSupabase();
+
+// بازیابی نشست از sessionStorage
+(function(){
+  try{
+    var u=sessionStorage.getItem('soroush-user');
+    if(u){
+      currentUser=JSON.parse(u);
+      hideLogin();
+    }else{
+      showLogin();
+    }
+  }catch(e){showLogin()}
+})();
+
+loadFromSupabase().then(function(){
+  if(currentUser){render()}else{showLogin()}
+});
 </script>
 </body>
 </html>
