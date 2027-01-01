@@ -162,7 +162,7 @@ var supabase=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
 var G=['پیش‌دبستانی','اول','دوم','سوم','چهارم','پنجم','ششم','هفتم','هشتم','نهم'];
 var KEY='soroush-v2';
-var D={students:[],teachers:[],pays:[],costs:[],installments:[],attendance:[],grades:[],fees:G.map(function(){return 0}),seq:1000,settings:{school:'دبیرستان پسرانه سروش',year:'۱۴۰۴-۱۴۰۵'},terms:[{id:'t1',name:'نوبت اول'},{id:'t2',name:'نوبت دوم'}],services:[],invoices:[],checks:[],accounts:[],cashTransactions:[],users:[]};
+var D={students:[],teachers:[],pays:[],costs:[],installments:[],attendance:[],grades:[],fees:G.map(function(){return 0}),seq:1000,settings:{school:'دبیرستان پسرانه سروش',year:'۱۴۰۴-۱۴۰۵'},terms:[{id:'t1',name:'نوبت اول'},{id:'t2',name:'نوبت دوم'}],services:[],invoices:[],checks:[],accounts:[],cashTransactions:[],users:[],subjects:[]};
 var tab='home',grade='',q='',sortBy='name',sortDir=1,filterDebt='';
   /* ========== USERS & AUTH ========== */
 var DEFAULT_USERS=[
@@ -395,7 +395,7 @@ async function loadFromSupabase(){
       var p=res.data.data;
       for(var k in p)D[k]=p[k];
       // اطمینان از آرایه‌های جدید
-      ['teachers','services','invoices','checks','accounts','cashTransactions','users'].forEach(function(k){
+      ['teachers','services','invoices','checks','accounts','cashTransactions','users','subjects'].forEach(function(k){
   if(!Array.isArray(D[k]))D[k]=[];
 });
       online=true;updateOnlineBadge();render();
@@ -520,8 +520,8 @@ function render(){
 
 function tabsForRole(role){
   if(role==='admin'){
-    return {home:'خانه',students:'دانش‌آموزان',teachers:'دبیران',pay:'مالی',grades:'نمرات',reportcard:'صدور کارنامه',report:'گزارش‌ها',set:'تنظیمات'};
-  }
+  return {home:'خانه',students:'دانش‌آموزان',teachers:'دبیران',subjects:'دروس',pay:'مالی',grades:'نمرات',reportcard:'صدور کارنامه',report:'گزارش‌ها',set:'تنظیمات'};
+}
   if(role==='teacher'){
     return {home:'خانه',att:'حضور و غیاب',grades:'نمرات',students:'دانش‌آموزان'};
   }
@@ -623,6 +623,91 @@ views.teachers=function(){
 };
 
 /* ========== مالی حرفه‌ای ========== */
+  views.subjects=function(){
+  // دروس پیش‌فرض اگه خالی بود
+  if(!D.subjects.length){
+    var defs=['ریاضی','علوم','فارسی','عربی','انگلیسی','مطالعات اجتماعی','دینی','قرآن','ورزش','هنر','فناوری','تفکر و پژوهش'];
+    defs.forEach(function(n){
+      D.subjects.push({id:uid(),name:n,grade:'',teacherId:'',active:true});
+    });
+  }
+  var subs=D.subjects.filter(function(sv){
+    return (grade===''||sv.grade===''||sv.grade==grade)&&
+      (sv.name+' '+(getTeacherName(sv.teacherId))).indexOf(q)>=0;
+  });
+  var teacherOpts='<option value="">— بدون معلم —</option>'+
+    D.teachers.map(function(t){return '<option value="'+t.id+'">'+esc(t.first+' '+t.last)+'</option>'}).join('');
+
+  return '<div class="box"><h2>افزودن درس</h2><div class="row">'+
+    '<input id="subName" placeholder="نام درس">'+
+    '<select id="subGrade">'+opts('',1)+'</select>'+
+    '<select id="subTeacher">'+teacherOpts+'</select>'+
+    '<button onclick="addSubject()">افزودن</button></div>'+
+    '<div style="font-size:.78rem;color:var(--mute);margin-top:6px">پایهٔ «همه» یعنی درس برای همهٔ پایه‌ها قابل اختصاصه.</div></div>'+
+
+    '<div class="box"><h2>لیست دروس ('+faNum(subs.length)+')</h2>'+
+    '<div class="row" style="margin-bottom:10px">'+
+    '<select onchange="grade=this.value;render()">'+opts(grade,1)+'</select>'+
+    '<input value="'+esc(q)+'" placeholder="جستجو..." onchange="q=this.value;render()">'+
+    '</div>'+
+    table(['درس','پایه','دبیر','عملیات'],
+      subs.map(function(sv){
+        var t=sv.teacherId?D.teachers.filter(function(x){return x.id===sv.teacherId})[0]:null;
+        return '<tr>'+
+          '<td>'+esc(sv.name)+'</td>'+
+          '<td>'+(sv.grade===''?'<span class="badge">همه</span>':G[sv.grade])+'</td>'+
+          '<td>'+(t?esc(t.first+' '+t.last):'<span class="badge">بدون معلم</span>')+'</td>'+
+          '<td><select onchange="assignTeacher(\''+sv.id+'\',this.value)" style="padding:4px 8px;font-size:.82rem">'+
+          '<option value="">— انتخاب دبیر —</option>'+
+          D.teachers.map(function(t2){
+            return '<option value="'+t2.id+'" '+(t2.id===sv.teacherId?'selected':'')+'>'+esc(t2.first+' '+t2.last)+'</option>';
+          }).join('')+
+          '</select> '+
+          '<button class="ghost" onclick="editSubject(\''+sv.id+'\')">✏️</button> '+
+          '<button class="del" onclick="delSubject(\''+sv.id+'\')">✕</button></td></tr>';
+      }))+'</div>';
+};
+
+function getTeacherName(id){
+  if(!id)return '';
+  var t=D.teachers.filter(function(x){return x.id===id})[0];
+  return t?t.first+' '+t.last:'';
+}
+function addSubject(){
+  var n=$('subName').value.trim();
+  if(!n)return toast('نام درس لازم است.','err');
+  var g=$('subGrade').value;
+  D.subjects.push({id:uid(),name:n,grade:g===''?'':+g,teacherId:$('subTeacher').value,active:true});
+  save();toast('درس اضافه شد.');
+}
+function assignTeacher(sid,tid){
+  var sv=D.subjects.filter(function(x){return x.id===sid})[0];if(!sv)return;
+  sv.teacherId=tid;
+  save();toast('دبیر اختصاص یافت.');
+}
+function editSubject(id){
+  var sv=D.subjects.filter(function(x){return x.id===id})[0];if(!sv)return;
+  openModal('<h3>ویرایش درس</h3><div style="display:grid;gap:8px">'+
+    '<label>نام درس: <input id="esubName" value="'+esc(sv.name)+'" style="width:100%"></label>'+
+    '<label>پایه: <select id="esubGrade" style="width:100%">'+opts(sv.grade===''?'':sv.grade,1)+'</select></label>'+
+    '<label>دبیر: <select id="esubTeacher" style="width:100%"><option value="">— بدون معلم —</option>'+
+    D.teachers.map(function(t){return '<option value="'+t.id+'" '+(t.id===sv.teacherId?'selected':'')+'>'+esc(t.first+' '+t.last)+'</option>'}).join('')+
+    '</select></label>'+
+    '</div><div class="row" style="margin-top:14px">'+
+    '<button onclick="saveSubjectEdit(\''+sv.id+'\')">ذخیره</button>'+
+    '<button class="ghost" onclick="closeModal()">انصراف</button></div>');
+}
+function saveSubjectEdit(id){
+  var sv=D.subjects.filter(function(x){return x.id===id})[0];if(!sv)return;
+  sv.name=$('esubName').value.trim();
+  sv.grade=$('esubGrade').value===''?'':+$('esubGrade').value;
+  sv.teacherId=$('esubTeacher').value;
+  closeModal();save();toast('ذخیره شد.');
+}
+function delSubject(id){
+  if(!confirm('حذف شود؟'))return;
+  D.subjects=D.subjects.filter(function(x){return x.id!==id});save();
+}
 views.pay=function(){
   var inc=sum(D.pays.filter(function(p){return !p.void}).map(function(p){return p.amount}));
   var totalServices=sum(D.invoices.map(function(i){return (i.amount||0)-(i.discount||0)}));
@@ -834,7 +919,14 @@ views.grades=function(){
   return '<div class="box"><h2>ثبت نمره</h2><div class="row">'+
     '<select id="grS">'+D.students.map(function(s){return '<option value="'+s.id+'">'+esc(s.first+' '+s.last)+'</option>'}).join('')+'</select>'+
     '<select id="grT">'+D.terms.map(function(t){return '<option value="'+t.id+'" '+(t.id===term?'selected':'')+'>'+esc(t.name)+'</option>'}).join('')+'</select>'+
-    '<input id="grSub" placeholder="درس"><input id="grVal" placeholder="نمره (۰ تا ۲۰)" inputmode="decimal">'+
+    '<select id="grSubSel" onchange="$(\'grSub\').value=this.value">'+
+  '<option value="">— انتخاب درس —</option>'+
+  D.subjects.filter(function(sv){return sv.active!==false}).map(function(sv){
+    return '<option value="'+esc(sv.name)+'">'+esc(sv.name)+(sv.grade!==''?' ('+G[sv.grade]+')':'')+'</option>';
+  }).join('')+
+  '</select>'+
+  '<input id="grSub" placeholder="یا نام درس را دستی بنویس">'+
+  '<input id="grVal" placeholder="نمره (۰ تا ۲۰)" inputmode="decimal">'+
     '<button onclick="addGrade()">ثبت</button></div></div>'+
     '<div class="box"><h2>نمرات ثبت‌شده</h2>'+
     table(['دانش‌آموز','نوبت','درس','نمره','عملیات'],
